@@ -73,7 +73,7 @@
     '<div class="experiences__inner"><div class="experiences__heading"><h2 id="experiences-title">Pequeños mundos para volver.</h2><p>Tres rincones hechos para descubrir algo nuevo cada vez que regreses a Mi calabacita.</p></div>' +
     '<nav class="experience-nav" aria-label="Sorpresas"><button class="tulip-tab" type="button" data-experience-tab="tulips" aria-selected="false"><span class="tulip-tab-icon" aria-hidden="true"></span><span>Florecitas para ti</span></button><button type="button" data-experience-tab="world" aria-selected="true">Coco y Nacho</button><button type="button" data-experience-tab="advent" aria-selected="false">Calendario de Adviento</button><button type="button" data-experience-tab="coloring" aria-selected="false">Nuestro libro para colorear</button></nav>' +
     '<section class="experience-panel" data-experience-panel="tulips" hidden><div class="tulip-slot"></div></section>' +
-    '<section class="experience-panel advent-panel" data-experience-panel="advent" hidden><div class="experience-panel__head"><h3>Una sorpresa cada día</h3><p>Abre una puerta a partir de su fecha. El calendario estará disponible del 1 de diciembre al 3 de enero.</p></div><div class="advent-stage"><div class="advent-box" aria-hidden="true"><span class="advent-box__lid"></span><span class="advent-box__ribbon"></span><span class="advent-box__sparkles">✦　✧　✦</span></div><p class="advent-status" data-advent-status></p></div><div class="advent" data-advent aria-label="Puertas del calendario de Adviento"></div><dialog class="gift-modal advent-modal" data-advent-modal><div class="gift-modal__content"><p class="advent-modal__date" data-advent-modal-date></p><h4 data-advent-modal-title></h4><p data-advent-modal-text></p><div class="gift-modal__actions"><button class="experience-btn" data-advent-close type="button">Guardar este mensaje</button></div></div></dialog></section>' +
+    '<section class="experience-panel advent-panel" data-experience-panel="advent" hidden><div class="experience-panel__head"><h3>Cartas bajo la luna</h3><p>Un calendario de romance nocturno: cada puerta guarda un detalle para ti y solo se abre cuando llega su día.</p></div><div class="advent-stage"><div class="advent-box" aria-hidden="true"><span class="advent-box__lid"></span><span class="advent-box__ribbon"></span><span class="advent-box__sparkles">✦　✧　✦</span></div><p class="advent-status" data-advent-status></p></div><div class="advent" data-advent aria-label="Puertas del calendario de Adviento"></div><dialog class="gift-modal advent-modal" data-advent-modal><div class="gift-modal__content"><p class="advent-modal__date" data-advent-modal-date></p><h4 data-advent-modal-title></h4><p data-advent-modal-text></p><div class="gift-modal__actions"><button class="experience-btn" data-advent-close type="button">Guardar este mensaje</button></div></div></dialog></section>' +
     '<section class="experience-panel" data-experience-panel="world"><div class="experience-panel__head"><h3>El pequeño mundo de Coco y Nacho</h3><p>Toca a cada personaje para saludarlo y descubrir sus pequeñas reacciones.</p></div><div class="world"><div class="world__sun"></div><div class="world__stars">✦　✧　✦</div><div class="world__house"></div><div class="world__flowers">✿　✿</div><div class="world__message" aria-live="polite"></div><div class="world__characters"><button class="world-character" type="button" data-character="coco" aria-label="Tocar a Coco">' + characterArt(CONFIG.characters.coco) + '<span class="world-character__name">Coco</span><span class="world-character__hint" data-birthday="coco">12 de febrero</span></button><button class="world-character" type="button" data-character="nacho" aria-label="Tocar a Nacho">' + characterArt(CONFIG.characters.nacho) + '<span class="world-character__name">Nacho</span><span class="world-character__hint" data-birthday="nacho">19 de febrero</span></button></div></div></section>' +
     '' +
     '<section class="experience-panel" data-experience-panel="coloring" hidden><div class="experience-panel__head"><h3>Un mundito para colorear contigo ♡</h3><p>Elige un color y toca una zona. También puedes dibujar libremente con el pincel.</p></div><div class="coloring-layout"><div class="color-book"><div data-color-pages></div><div class="color-book__caption"><span data-color-title></span><span data-color-status></span></div><div class="page-nav"><button type="button" data-color-prev>‹ Anterior</button><span data-color-count></span><button type="button" data-color-next>Siguiente ›</button></div></div><aside class="color-tools" aria-label="Herramientas para colorear"><h4>Colores y herramientas</h4><div class="color-palette" data-color-palette></div><div class="tool-row"><button type="button" data-tool="fill" class="is-active">Rellenar</button><button type="button" data-tool="brush">Pincel</button><button type="button" data-tool="eraser">Borrador</button></div><div class="tool-row"><button type="button" data-tool-size="5">Fino</button><button type="button" data-tool-size="14">Medio</button><button type="button" data-tool-size="26">Grueso</button></div><div class="tool-row"><button type="button" data-color-undo>Deshacer</button><button type="button" data-color-redo>Rehacer</button><button type="button" data-color-save>Guardar</button><button type="button" data-color-export>Descargar PNG</button><button type="button" data-color-reset>Reiniciar</button></div><p class="color-status" data-color-tool-status>Selecciona una zona para comenzar.</p><p class="color-note">Tu progreso se guarda localmente en este dispositivo. La colaboración entre dispositivos requiere un backend en tiempo real.</p><div class="coloring-surprise" data-color-surprise hidden></div></aside></div></section></div></section>';
@@ -135,18 +135,91 @@
   const adventTitle = experienceRoot.querySelector('[data-advent-modal-title]');
   const adventText = experienceRoot.querySelector('[data-advent-modal-text]');
   const adventClose = experienceRoot.querySelector('[data-advent-close]');
+  const adventStage = experienceRoot.querySelector('.advent-stage');
+  let adventDayOneReveal = null;
+  const showAdventDayOne = () => {
+    if (adventDayOneReveal) adventDayOneReveal.remove();
+    adventStage.classList.add('has-gift-reveal');
+    adventDayOneReveal = document.createElement('div');
+    adventDayOneReveal.className = 'advent-gift-reveal';
+    adventDayOneReveal.innerHTML = '<img src="media/images/feliz-navidad-crepusculona-regalo.png" alt="Feliz Navidad Crepusculona con regalo">';
+    adventStage.append(adventDayOneReveal);
+    adventStatus.textContent = 'Tu primer regalo acaba de llegar desde la nieve.';
+  };
+  adventPanel.querySelector('.experience-panel__head').insertAdjacentHTML('afterend', '<div class="advent-hero"><div class="advent-moon" aria-hidden="true"></div><div class="advent-mirror" aria-label="Espejo de nuestros recuerdos"><span class="advent-mirror__glow"></span><span class="advent-mirror__shards" data-mirror-shards></span></div><div class="advent-progress"><strong data-advent-progress>0 / 24 recuerdos reunidos</strong><span data-advent-countdown></span></div></div>');
+  const adventMirror = experienceRoot.querySelector('[data-mirror-shards]');
+  const adventProgress = experienceRoot.querySelector('[data-advent-progress]');
+  const adventCountdown = experienceRoot.querySelector('[data-advent-countdown]');
+  const adventMessages = CONFIG.advent.slice(0, 24);
+  const renderMirror = opened => {
+    if (!adventMirror) return;
+    adventMirror.innerHTML = '';
+    for (let index = 0; index < adventMessages.length; index += 1) {
+      const shard = document.createElement('span');
+      const found = opened.includes(index + 1);
+      shard.className = found ? 'is-found' : '';
+      shard.style.setProperty('--shard-angle', (index * 15) + 'deg');
+      shard.style.setProperty('--shard-delay', (index % 8) * 35 + 'ms');
+      shard.textContent = found ? '✦' : '·';
+      adventMirror.append(shard);
+    }
+    if (adventProgress) adventProgress.textContent = opened.length + ' / 24 recuerdos reunidos';
+  };
+  const updateAdventCountdown = () => {
+    if (!adventCountdown) return;
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guatemala', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false }).formatToParts(now);
+    const get = type => Number(parts.find(part => part.type === type)?.value || 0);
+    const currentDate = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
+    const nextDoorDate = get('month') === 11 && get('day') === 30
+      ? Date.UTC(get('year'), 11, 2)
+      : Date.UTC(get('year'), get('month') - 1, get('day') + 1);
+    const remaining = Math.max(0, nextDoorDate - currentDate);
+    if ((get('month') === 12 && get('day') >= 24) || get('month') === 1) {
+      adventCountdown.textContent = 'Las 24 puertas están disponibles';
+      return;
+    }
+    adventCountdown.textContent = 'Siguiente puerta en ' + String(Math.floor(remaining / 3600000)).padStart(2, '0') + ':' + String(Math.floor((remaining % 3600000) / 60000)).padStart(2, '0') + ':' + String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0');
+  };
+  const burstSymbols = ['✦', '✧', '·', '✺', '♡', '＋'];
+  function playAdventReveal(day) {
+    adventStage.classList.remove('is-revealing');
+    void adventStage.offsetWidth;
+    adventStage.classList.add('is-revealing');
+    const burst = document.createElement('div');
+    burst.className = 'advent-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    for (let index = 0; index < 18; index += 1) {
+      const particle = document.createElement('span');
+      const angle = (Math.PI * 2 * index) / 18;
+      const distance = 92 + (index % 4) * 22;
+      particle.textContent = burstSymbols[index % burstSymbols.length];
+      particle.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+      particle.style.setProperty('--y', Math.sin(angle) * distance - 12 + 'px');
+      particle.style.setProperty('--delay', (index % 5) * 35 + 'ms');
+      particle.style.setProperty('--spin', (index % 2 ? 1 : -1) * (18 + index * 4) + 'deg');
+      burst.append(particle);
+    }
+    adventStage.append(burst);
+    window.setTimeout(() => burst.remove(), 1250);
+    adventStatus.textContent = 'La puerta ' + String(day).padStart(2, '0') + ' se está abriendo…';
+  }
   const adventParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guatemala', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+  const adventYear = Number(adventParts.find(part => part.type === 'year').value);
   const adventMonth = Number(adventParts.find(part => part.type === 'month').value);
   const adventDay = Number(adventParts.find(part => part.type === 'day').value);
-  const adventActive = adventMonth === 12 || (adventMonth === 1 && adventDay <= 3);
-  const adventMaxDay = adventMonth === 12 ? Math.min(adventDay, CONFIG.advent.length) : CONFIG.advent.length;
+  const adventActive = (adventYear === 2026 && adventMonth === 11 && adventDay === 30) || (adventYear === 2026 && adventMonth === 12) || (adventYear === 2027 && adventMonth === 1 && adventDay <= 3);
+  const adventMaxDay = adventYear === 2026 && adventMonth === 11 ? 1 : adventYear === 2026 && adventMonth === 12 ? Math.min(adventDay, adventMessages.length) : adventMessages.length;
   if (!adventActive) {
     adventTab.hidden = true;
     adventPanel.hidden = true;
   } else {
-    adventStatus.textContent = adventMonth === 1 ? 'Todas las puertas ya están disponibles. Feliz año nuevo.' : 'Puedes abrir hasta la puerta ' + adventMaxDay + ' de ' + CONFIG.advent.length + '.';
+    adventStatus.textContent = adventMonth === 11 ? 'Una pequeña sorpresa para comenzar: hoy puedes abrir la puerta 1.' : adventMonth === 1 ? 'Todas las puertas ya están disponibles. Feliz año nuevo.' : 'Puedes abrir hasta la puerta ' + adventMaxDay + ' de ' + adventMessages.length + '.';
     const openedAdvent = storage('mi-calabacita-advent-opened') || [];
-    CONFIG.advent.forEach((message, index) => {
+    renderMirror(openedAdvent);
+    updateAdventCountdown();
+    window.setInterval(updateAdventCountdown, 1000);
+    adventMessages.forEach((message, index) => {
       const day = index + 1;
       const button = document.createElement('button');
       const alreadyOpened = openedAdvent.includes(day);
@@ -160,11 +233,19 @@
         if (!unlocked) return;
         if (!openedAdvent.includes(day)) { openedAdvent.push(day); save('mi-calabacita-advent-opened', openedAdvent); }
         button.classList.add('is-opened');
+        renderMirror(openedAdvent);
         adventBox.classList.remove('is-opening'); void adventBox.offsetWidth; adventBox.classList.add('is-opening');
+        playAdventReveal(day);
         adventDate.textContent = 'Puerta ' + day + ' · Diciembre';
         adventTitle.textContent = day === 25 ? 'Feliz Navidad, mi amor' : 'Un detalle para ti';
         adventText.textContent = message;
-        adventModal.showModal();
+        if (day === 1) {
+          showAdventDayOne();
+        } else {
+          if (adventDayOneReveal) { adventDayOneReveal.remove(); adventDayOneReveal = null; }
+          adventStage.classList.remove('has-gift-reveal');
+          adventModal.showModal();
+        }
       });
       adventGrid.append(button);
     });
