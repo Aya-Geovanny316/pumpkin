@@ -16,7 +16,34 @@
     ],
     coloring: {
       colors: ['#f2b7c5', '#d8b4e8', '#8dcddd', '#b8dfd1', '#ffe5a7', '#f7c6a3', '#fffdf7']
-    }
+    },
+    advent: [
+      'Hoy quiero recordarte que haces mis días más bonitos.',
+      'Un abrazo guardado para cuando necesites sentirme cerca.',
+      'Gracias por cada risa que compartimos.',
+      'Mi lugar favorito siempre tiene un espacio para ti.',
+      'Eres una de las cosas más bonitas que me han pasado.',
+      'Hoy te regalo una pausa: respira y recuerda que te amo.',
+      'Tu sonrisa sigue siendo mi paisaje favorito.',
+      'Que nunca te falten razones para sentirte querida.',
+      'Guardo nuestros recuerdos como pequeños tesoros.',
+      'Si pudiera, hoy te llevaría flores y un abrazo enorme.',
+      'Contigo hasta los días sencillos se vuelven especiales.',
+      'Te pienso más veces de las que alcanzan estas palabras.',
+      'Gracias por dejarme compartir mi mundo contigo.',
+      'Hoy también elegiría caminar a tu lado.',
+      'Tu forma de ser ilumina todo lo que tocas.',
+      'Ojalá este mensaje te encuentre sonriendo.',
+      'Hay canciones que suenan a ti y me hacen feliz.',
+      'Mi deseo de hoy es que descanses y te sientas amada.',
+      'Eres hogar incluso cuando estamos lejos.',
+      'Me encanta imaginar todos los días que todavía nos esperan.',
+      'Te debo muchos abrazos y pienso entregártelos todos.',
+      'Lo que siento por ti crece en los detalles pequeños.',
+      'Gracias por ser tú, sin tener que cambiar nada.',
+      'Mañana será Navidad, pero mi regalo favorito sigues siendo tú.',
+      'Feliz Navidad, mi amor. Gracias por existir en mi vida.'
+    ]
   };
 
   const root = document.querySelector('#letter');
@@ -44,8 +71,9 @@
 
   const html = '<section class="experiences" id="surprises" aria-labelledby="experiences-title">' +
     '<div class="experiences__inner"><div class="experiences__heading"><h2 id="experiences-title">Pequeños mundos para volver.</h2><p>Tres rincones hechos para descubrir algo nuevo cada vez que regreses a Mi calabacita.</p></div>' +
-    '<nav class="experience-nav" aria-label="Sorpresas"><button class="tulip-tab" type="button" data-experience-tab="tulips" aria-selected="false"><span class="tulip-tab-icon" aria-hidden="true"></span><span>Florecitas para ti</span></button><button type="button" data-experience-tab="world" aria-selected="true">Coco y Nacho</button><button type="button" data-experience-tab="coloring" aria-selected="false">Nuestro libro para colorear</button></nav>' +
+    '<nav class="experience-nav" aria-label="Sorpresas"><button class="tulip-tab" type="button" data-experience-tab="tulips" aria-selected="false"><span class="tulip-tab-icon" aria-hidden="true"></span><span>Florecitas para ti</span></button><button type="button" data-experience-tab="world" aria-selected="true">Coco y Nacho</button><button type="button" data-experience-tab="advent" aria-selected="false">Calendario de Adviento</button><button type="button" data-experience-tab="coloring" aria-selected="false">Nuestro libro para colorear</button></nav>' +
     '<section class="experience-panel" data-experience-panel="tulips" hidden><div class="tulip-slot"></div></section>' +
+    '<section class="experience-panel advent-panel" data-experience-panel="advent" hidden><div class="experience-panel__head"><h3>Una sorpresa cada día</h3><p>Abre una puerta a partir de su fecha. El calendario estará disponible del 1 de diciembre al 3 de enero.</p></div><div class="advent-stage"><div class="advent-box" aria-hidden="true"><span class="advent-box__lid"></span><span class="advent-box__ribbon"></span><span class="advent-box__sparkles">✦　✧　✦</span></div><p class="advent-status" data-advent-status></p></div><div class="advent" data-advent aria-label="Puertas del calendario de Adviento"></div><dialog class="gift-modal advent-modal" data-advent-modal><div class="gift-modal__content"><p class="advent-modal__date" data-advent-modal-date></p><h4 data-advent-modal-title></h4><p data-advent-modal-text></p><div class="gift-modal__actions"><button class="experience-btn" data-advent-close type="button">Guardar este mensaje</button></div></div></dialog></section>' +
     '<section class="experience-panel" data-experience-panel="world"><div class="experience-panel__head"><h3>El pequeño mundo de Coco y Nacho</h3><p>Toca a cada personaje para saludarlo y descubrir sus pequeñas reacciones.</p></div><div class="world"><div class="world__sun"></div><div class="world__stars">✦　✧　✦</div><div class="world__house"></div><div class="world__flowers">✿　✿</div><div class="world__message" aria-live="polite"></div><div class="world__characters"><button class="world-character" type="button" data-character="coco" aria-label="Tocar a Coco">' + characterArt(CONFIG.characters.coco) + '<span class="world-character__name">Coco</span><span class="world-character__hint" data-birthday="coco">12 de febrero</span></button><button class="world-character" type="button" data-character="nacho" aria-label="Tocar a Nacho">' + characterArt(CONFIG.characters.nacho) + '<span class="world-character__name">Nacho</span><span class="world-character__hint" data-birthday="nacho">19 de febrero</span></button></div></div></section>' +
     '' +
     '<section class="experience-panel" data-experience-panel="coloring" hidden><div class="experience-panel__head"><h3>Un mundito para colorear contigo ♡</h3><p>Elige un color y toca una zona. También puedes dibujar libremente con el pincel.</p></div><div class="coloring-layout"><div class="color-book"><div data-color-pages></div><div class="color-book__caption"><span data-color-title></span><span data-color-status></span></div><div class="page-nav"><button type="button" data-color-prev>‹ Anterior</button><span data-color-count></span><button type="button" data-color-next>Siguiente ›</button></div></div><aside class="color-tools" aria-label="Herramientas para colorear"><h4>Colores y herramientas</h4><div class="color-palette" data-color-palette></div><div class="tool-row"><button type="button" data-tool="fill" class="is-active">Rellenar</button><button type="button" data-tool="brush">Pincel</button><button type="button" data-tool="eraser">Borrador</button></div><div class="tool-row"><button type="button" data-tool-size="5">Fino</button><button type="button" data-tool-size="14">Medio</button><button type="button" data-tool-size="26">Grueso</button></div><div class="tool-row"><button type="button" data-color-undo>Deshacer</button><button type="button" data-color-redo>Rehacer</button><button type="button" data-color-save>Guardar</button><button type="button" data-color-export>Descargar PNG</button><button type="button" data-color-reset>Reiniciar</button></div><p class="color-status" data-color-tool-status>Selecciona una zona para comenzar.</p><p class="color-note">Tu progreso se guarda localmente en este dispositivo. La colaboración entre dispositivos requiere un backend en tiempo real.</p><div class="coloring-surprise" data-color-surprise hidden></div></aside></div></section></div></section>';
@@ -97,6 +125,52 @@
 
   const storage = key => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
+  const adventTab = experienceRoot.querySelector('[data-experience-tab="advent"]');
+  const adventPanel = experienceRoot.querySelector('[data-experience-panel="advent"]');
+  const adventGrid = experienceRoot.querySelector('[data-advent]');
+  const adventBox = experienceRoot.querySelector('.advent-box');
+  const adventStatus = experienceRoot.querySelector('[data-advent-status]');
+  const adventModal = experienceRoot.querySelector('[data-advent-modal]');
+  const adventDate = experienceRoot.querySelector('[data-advent-modal-date]');
+  const adventTitle = experienceRoot.querySelector('[data-advent-modal-title]');
+  const adventText = experienceRoot.querySelector('[data-advent-modal-text]');
+  const adventClose = experienceRoot.querySelector('[data-advent-close]');
+  const adventParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guatemala', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+  const adventMonth = Number(adventParts.find(part => part.type === 'month').value);
+  const adventDay = Number(adventParts.find(part => part.type === 'day').value);
+  const adventActive = adventMonth === 12 || (adventMonth === 1 && adventDay <= 3);
+  const adventMaxDay = adventMonth === 12 ? Math.min(adventDay, CONFIG.advent.length) : CONFIG.advent.length;
+  if (!adventActive) {
+    adventTab.hidden = true;
+    adventPanel.hidden = true;
+  } else {
+    adventStatus.textContent = adventMonth === 1 ? 'Todas las puertas ya están disponibles. Feliz año nuevo.' : 'Puedes abrir hasta la puerta ' + adventMaxDay + ' de ' + CONFIG.advent.length + '.';
+    const openedAdvent = storage('mi-calabacita-advent-opened') || [];
+    CONFIG.advent.forEach((message, index) => {
+      const day = index + 1;
+      const button = document.createElement('button');
+      const alreadyOpened = openedAdvent.includes(day);
+      const unlocked = day <= adventMaxDay;
+      button.type = 'button';
+      button.className = 'advent__day' + (alreadyOpened ? ' is-opened' : '');
+      button.disabled = !unlocked;
+      button.setAttribute('aria-label', unlocked ? 'Abrir puerta ' + day : 'La puerta ' + day + ' se abre el ' + day + ' de diciembre');
+      button.innerHTML = '<span class="advent__door-number">' + String(day).padStart(2, '0') + '</span><span class="advent__door-mark">✦</span>';
+      button.addEventListener('click', () => {
+        if (!unlocked) return;
+        if (!openedAdvent.includes(day)) { openedAdvent.push(day); save('mi-calabacita-advent-opened', openedAdvent); }
+        button.classList.add('is-opened');
+        adventBox.classList.remove('is-opening'); void adventBox.offsetWidth; adventBox.classList.add('is-opening');
+        adventDate.textContent = 'Puerta ' + day + ' · Diciembre';
+        adventTitle.textContent = day === 25 ? 'Feliz Navidad, mi amor' : 'Un detalle para ti';
+        adventText.textContent = message;
+        adventModal.showModal();
+      });
+      adventGrid.append(button);
+    });
+  }
+  adventClose.addEventListener('click', () => adventModal.close());
+
   const openedGifts = storage('mi-calabacita-opened-gifts') || [];
   const giftList = experienceRoot.querySelector('[data-gift-list]');
   if (giftList) {
