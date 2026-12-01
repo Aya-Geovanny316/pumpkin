@@ -1,0 +1,78 @@
+{
+  "sprites": {
+    "player": {
+      "file": "sprites/player.png",
+      "frame": [
+        48,
+        48
+      ],
+      "rows": [
+        "idle",
+        "run",
+        "jump",
+        "fall",
+        "dash",
+        "celebrate"
+      ],
+      "columns": 6,
+      "anchor": [
+        24,
+        41
+      ],
+      "fps": {
+        "idle": 4,
+        "run": 10,
+        "jump": 6,
+        "fall": 6,
+        "dash": 12,
+        "celebrate": 8
+      }
+    },
+    "partner": {
+      "file": "sprites/partner.png",
+      "frame": [
+        48,
+        48
+      ],
+      "rows": [
+        "idle",
+        "run",
+        "jump",
+        "fall",
+        "dash",
+        "celebrate"
+      ],
+      "columns": 6,
+      "anchor": [
+        24,
+        41
+      ],
+      "fps": {
+        "idle": 4,
+        "run": 10,
+        "jump": 6,
+        "fall": 6,
+        "dash": 12,
+        "celebrate": 8
+      }
+    }
+  },
+  "tileSize": 32,
+  "backgroundSize": [
+    480,
+    180
+  ],
+  "worlds": [
+    "snow",
+    "village",
+    "forks",
+    "sky",
+    "home"
+  ],
+  "parallax": [
+    0.05,
+    0.25,
+    0.55
+  ],
+  "rendering": "nearest"
+}

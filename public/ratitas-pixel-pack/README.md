@@ -1,0 +1,2 @@
+# Ratitas Pixel Pack
+PNG originales de baja resolución creados programáticamente para escalado pixelado: dos hojas de sprites, siete tiles, siete objetos, quince capas de fondo y cinco controles. manifest.json documenta dimensiones y orden. Los fondos son bases sencillas; las poses fall/dash/celebrate necesitan refinamiento. No contiene un motor ni niveles ejecutables, ni audio. PROMPT_CODEX.md contiene las instrucciones de integración. La lámina conceptual (si incluida) es solo inspiración, no atlas utilizable. No se ha probado contra el proyecto del usuario.

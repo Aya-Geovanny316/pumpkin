@@ -17,7 +17,7 @@ export const CONFIG = {
     line: 'Sé que los tulipanes no son tus favoritos, pero aún recuerdo cuando me dijiste que jamás te habían regalado tulipanes. No importa que se marchiten rápido, porque yo te voy a dejar de amar cuando estos se marchiten.',
     signature: 'Para ti, siempre.'
   },
-  easterEgg: { initials: 'M.F.', tripleTapWindow: 1.45 },
+  easterEgg: { initials: '', tripleTapWindow: 1.45 },
   music: { file: 'media/audio/congratulations.mp3', volume: 0.18, lyricsOffset: 0 },
   quality: { maxPixelRatio: 1.35, lowPowerColumns: 92 }
 } as const;

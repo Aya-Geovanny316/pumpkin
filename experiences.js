@@ -224,7 +224,7 @@
   const adventDay = Number(adventParts.find(part => part.type === 'day').value);
   const unlockAllAdventLocally = false;
   const adventActive = unlockAllAdventLocally || (adventYear === 2026 && adventMonth === 11 && adventDay === 30) || (adventYear === 2026 && adventMonth === 12) || (adventYear === 2027 && adventMonth === 1 && adventDay <= 3);
-  const adventMaxDay = unlockAllAdventLocally ? adventMessages.length : adventYear === 2026 && adventMonth === 11 ? 1 : adventYear === 2026 && adventMonth === 12 ? Math.min(adventDay + 1, adventMessages.length) : adventMessages.length;
+  const adventMaxDay = unlockAllAdventLocally ? adventMessages.length : adventYear === 2026 && adventMonth === 11 && adventDay === 30 ? 1 : adventYear === 2026 && adventMonth === 12 ? Math.min(adventDay, adventMessages.length) : adventYear === 2027 && adventMonth === 1 && adventDay <= 3 ? adventMessages.length : 0;
   if (!adventActive) {
     adventTab.hidden = true;
     adventPanel.hidden = true;
@@ -293,6 +293,7 @@
       grid.innerHTML = '';
       const openedKey = 'mi-calabacita-31-days-opened-v1';
       const opened = storage(openedKey) || [];
+      const unlockAllPackageLocally = false;
       const preview = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('preview');
       const getGuatemalaDate = () => {
         const parts = new Intl.DateTimeFormat('en-US', { timeZone: packageConfig.timezone, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
@@ -300,7 +301,7 @@
       };
       const nowDate = getGuatemalaDate();
       const unlockThroughPackageDay = nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1) ? 25 : nowDate.year === packageConfig.year && nowDate.month === 12 ? Math.min(nowDate.day, 25) : 0;
-      const canOpen = item => item.day <= unlockThroughPackageDay || preview || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
+      const canOpen = item => unlockAllPackageLocally || item.day <= unlockThroughPackageDay || preview || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
       const playPackageSound = name => { const audio = new Audio(packageRoot + 'assets/audio/' + name + '.wav'); audio.volume = .32; void audio.play().catch(() => undefined); };
       const modal = document.createElement('dialog');
       modal.className = 'gift-modal days31-modal';
