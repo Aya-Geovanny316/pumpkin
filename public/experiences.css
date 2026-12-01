@@ -96,5 +96,86 @@
 @keyframes giftRevealSparkles{from{opacity:0;transform:scale(.6) translateY(40px)}35%{opacity:1}to{opacity:.7;transform:scale(1.1) translateY(-14px)}}
 @media(prefers-reduced-motion:reduce){.advent-gift-reveal,.advent-gift-reveal img,.advent-gift-reveal::before{animation:none}}
 @media(max-width:680px){.advent-stage.has-gift-reveal{min-height:460px}.advent-gift-reveal img{width:min(330px,88%);max-height:430px}}
+
+.days31-shell{margin-top:24px;padding:20px;border:1px solid rgba(217,188,133,.18);border-radius:20px;background:rgba(8,9,14,.22)}
+.days31-prologue{display:grid;grid-template-columns:1fr 160px;align-items:center;gap:22px;margin-bottom:28px;padding:20px;border:1px solid rgba(217,188,133,.24);border-radius:16px;background:linear-gradient(120deg,rgba(125,40,69,.34),rgba(24,38,56,.7));overflow:hidden}
+.days31-kicker{display:block;color:#d9bc85;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.days31-prologue h4{margin:8px 0;font-family:var(--serif);font-size:1.55rem;color:#f8f5f2;font-weight:500}.days31-prologue p{margin:0;color:#c8bccc;line-height:1.5;font-size:.88rem}
+.days31-prologue__button{border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 12px 15px rgba(0,0,0,.4));transition:transform .35s ease}.days31-prologue__button:hover{transform:translateY(-6px) rotate(2deg)}.days31-prologue__button img{width:100%;height:150px;object-fit:contain}
+.days31-heading{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin:0 0 14px;color:#f4eaf1}.days31-heading span{font-family:var(--serif);font-size:1.4rem}.days31-heading small{color:#b8aebb;font-size:.76rem}
+.days31-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.days31-door{position:relative;display:grid;place-items:center;gap:2px;min-height:102px;padding:10px 5px;border:1px solid rgba(217,188,133,.2);border-radius:12px;background:linear-gradient(145deg,#332236,#181727);color:#f2e4ef;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.days31-door:hover:not(:disabled),.days31-door:focus-visible:not(:disabled){transform:translateY(-4px);border-color:#d9bc85;box-shadow:0 12px 24px rgba(5,3,12,.35),0 0 18px rgba(217,188,133,.12)}.days31-door:disabled{cursor:not-allowed;opacity:.42;filter:saturate(.5)}.days31-door img{width:38px;height:38px;object-fit:contain}.days31-door span{font-family:var(--serif);font-size:1.1rem}.days31-door small{font-size:.58rem;color:#c8bccc}.days31-door.is-opened{background:linear-gradient(145deg,#612b47,#241a31);border-color:rgba(217,188,133,.48)}.days31-door.is-opened small{color:#e6c3d3}
+.days31-modal{width:min(760px,calc(100% - 28px));max-height:min(780px,calc(100svh - 28px));background:#141423;color:#f8f5f2;border:1px solid rgba(217,188,133,.24);border-radius:20px;overflow:auto}.days31-modal::backdrop{background:rgba(3,4,10,.78);backdrop-filter:blur(8px)}.days31-modal .gift-modal__content{position:relative;padding:14px}.days31-modal__close{position:absolute;right:18px;top:14px;z-index:3;border:0;background:rgba(8,9,14,.55);color:#f8f5f2;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1.4rem;line-height:1}.days31-scene{position:relative;min-height:500px;padding:28px;display:grid;grid-template-rows:235px auto;gap:22px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#182638,#24131e)}.days31-scene::before{content:"";position:absolute;inset:0;background-image:var(--scene-bg);background-position:center;background-size:cover;opacity:.28;mix-blend-mode:screen}.days31-scene>*{position:relative;z-index:1}.days31-scene__art{display:grid;place-items:center}.days31-scene__icon{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.4))}.days31-scene__rats{width:min(330px,92%);transition:transform .7s cubic-bezier(.22,1,.36,1);cursor:pointer}.days31-scene__rats.is-embracing{transform:scale(1.06) translateY(8px)}.days31-scene__copy h3{margin:8px 0;font-family:var(--serif);font-size:clamp(1.8rem,5vw,3.2rem);font-weight:500;line-height:1}.days31-scene__copy>p{max-width:52ch;color:#cfbfd0;line-height:1.55}.days31-scene__interactive{min-height:45px;margin:14px 0}.days31-pending,.days31-note{margin:0;padding:11px 13px;border-left:2px solid #d9bc85;background:rgba(8,9,14,.3);color:#d8cbd9;line-height:1.45;font-size:.84rem}.days31-scene__action{background:#8b3b59}.days31-scene__action:hover{background:#a84f70}.days31-scene--rats .days31-scene__art{align-items:end}.days31-scene--mirror .days31-scene__art{background:rgba(8,9,14,.38);border-radius:50%}.days31-scene__ascii{font-family:ui-monospace,monospace;text-align:center;color:#f2c8dc;line-height:1.4;text-shadow:0 0 10px #a85c7a}.days31-letter{padding:16px;background:#f4e8e7;color:#342432;font-family:var(--serif);line-height:1.6;border-radius:4px}.days31-textarea{width:100%;min-height:90px;resize:vertical;border:1px solid rgba(217,188,133,.35);border-radius:8px;background:rgba(8,9,14,.45);color:#fff;padding:10px;font:inherit}.days31-export{margin-top:8px}.days31-prologue-image{width:min(92%,500px);max-height:330px;object-fit:contain;filter:drop-shadow(0 18px 20px rgba(0,0,0,.45))}
+@media(max-width:680px){.days31-shell{padding:12px}.days31-prologue{grid-template-columns:1fr 105px;padding:14px;gap:10px}.days31-prologue__button img{height:120px}.days31-heading{display:block}.days31-heading small{display:block;margin-top:5px}.days31-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.days31-door{min-height:92px}.days31-door img{width:32px;height:32px}.days31-scene{min-height:540px;padding:20px;grid-template-rows:230px auto}.days31-scene__icon{width:100px;height:100px}}
+@media(max-width:390px){.days31-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.days31-door{min-height:84px;padding:7px 3px}.days31-door img{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.world-character__art,.gift-box,.gift-box:after,.gift-box__bow,.heart-pop,.gift-sparks i{animation:none!important;transition:none!important}.heart-pop,.gift-sparks i{display:none!important}}
+
+/* El calendario nuevo usa la carcasa antigua: pistas, emojis y puertas compactas. */
+.advent .days31-door{min-height:0;aspect-ratio:1;padding:8px;border:1px solid rgba(205,192,211,.18);border-radius:10px;background:linear-gradient(145deg,#332236,#1b1828);color:#e9dfe9;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 8px 18px rgba(4,3,10,.18)}
+.advent .days31-door:hover:not(:disabled),.advent .days31-door:focus-visible:not(:disabled){background:linear-gradient(145deg,#73334d,#3d2139);box-shadow:0 12px 26px rgba(104,34,63,.32),inset 0 0 22px rgba(230,207,221,.1)}
+.advent .days31-door.is-opened{background:linear-gradient(145deg,#57263f,#2c1d35);color:#f0d9e5}
+.advent .days31-door[data-day="2"]:hover,.advent .days31-door[data-day="2"]:focus-visible,.advent .days31-door[data-day="16"]:hover,.advent .days31-door[data-day="16"]:focus-visible,.advent .days31-door[data-day="24"]:hover,.advent .days31-door[data-day="24"]:focus-visible{transform:translateY(-4px)}
+.advent .days31-door:not([data-day="2"]):not([data-day="16"]):not([data-day="24"]),.advent .days31-prologue-door{display:grid;visibility:visible}
+.advent .days31-door small{font-size:.58rem;color:#c8bccc}
+.advent .days31-prologue-door{border-color:rgba(217,188,133,.5);background:linear-gradient(145deg,#5b2a43,#231a30)}
+.advent .days31-prologue-door small{color:#d9bc85}
+.days31-door-label{display:block;max-width:100%;overflow:hidden;color:#f2d4e2;font-family:var(--serif);font-size:.62rem;line-height:1.08;text-align:center;text-overflow:ellipsis;white-space:normal;animation:doorLabelIn .45s ease both}
+@keyframes doorLabelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.days31-door-label{font-size:.54rem;line-height:1.02}.advent .days31-door{padding:6px 3px}}
+.days31-modal{width:min(1040px,calc(100% - 24px));max-height:calc(100svh - 18px)}
+.days31-game-frame iframe{height:min(760px,78vh);min-height:560px}
+@media(max-width:680px){.days31-game-frame iframe{height:calc(100svh - 210px);min-height:500px}}
+
+/* Apertura física reutilizable para cada regalo. */
+.days31-opening{position:relative;display:grid;place-items:center;min-height:260px;overflow:hidden;perspective:700px}
+.days31-opening__box{position:absolute;bottom:20px;width:170px;height:105px;border-radius:8px 8px 14px 14px;background:linear-gradient(135deg,#713047,#421b31);box-shadow:0 20px 25px rgba(0,0,0,.42);z-index:3;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.days31-opening__box::before{content:"";position:absolute;inset:0 45%;background:#d5cbd8;opacity:.8}
+.days31-opening__front{position:absolute;inset:0;border-radius:8px 8px 14px 14px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,transparent,rgba(0,0,0,.15))}
+.days31-opening__lid{position:absolute;left:50%;top:-20px;width:196px;height:42px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(135deg,#8d3c59,#542038);box-shadow:0 7px 0 rgba(0,0,0,.25);transition:transform .7s cubic-bezier(.22,1,.36,1);z-index:4}
+.days31-opening__lid::after{content:"";position:absolute;left:50%;inset-block:0;width:25px;transform:translateX(-50%);background:#d5cbd8;opacity:.85}
+.days31-opening__ribbon{position:absolute;left:50%;top:-53px;width:42px;height:31px;transform:translateX(-50%);border:9px solid #c9c5d3;border-radius:50%;z-index:5;transition:transform .55s ease,opacity .55s ease}
+.days31-opening__content{position:absolute;z-index:2;bottom:55px;opacity:0;transform:translateY(35px) scale(.55);transition:opacity .2s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.days31-opening__content img{width:105px;height:105px;object-fit:contain}
+.days31-opening__light{position:absolute;width:180px;height:110px;bottom:55px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,218,165,.75),transparent 68%);opacity:0;filter:blur(5px);transition:opacity .55s ease;z-index:1}
+.days31-opening__particles{position:absolute;z-index:6;top:35px;color:#f1d4df;opacity:0;transform:scale(.5);transition:opacity .45s ease,transform .7s ease}
+.days31-opening__particles::first-letter{color:#d9bc85}
+.days31-opening__box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transform:translateX(-120%);z-index:6}
+.days31-opening__box + .days31-opening__particles{pointer-events:none}
+.days31-opening.is-opened .days31-opening__box{transform:translateY(34px) scale(.9)}
+.days31-opening.is-opened .days31-opening__lid{transform:translate(-50%,-82px) rotate(-10deg)}
+.days31-opening.is-opened .days31-opening__ribbon{transform:translate(-50%,-25px) rotate(22deg);opacity:.25}
+.days31-opening.is-opened .days31-opening__content{opacity:1;transform:translateY(-80px) scale(1.35)}
+.days31-opening.is-opened .days31-opening__light{opacity:1}
+.days31-opening.is-opened .days31-opening__particles{opacity:1;transform:scale(1.2)}
+.days31-opening.is-opened .days31-opening__box::after{animation:giftSweep .8s ease both}
+.days31-scene__copy[hidden]{display:none}
+.days31-scene__copy.is-visible{animation:giftRevealCopy .45s ease both}
+.days31-scene__open{position:absolute;bottom:4px;z-index:8}
+.days31-puzzle{display:grid;grid-template-columns:repeat(3,42px);gap:4px;margin-bottom:8px}.days31-puzzle button{height:42px;border:1px solid #d9bc85;background:#332236;color:#fff;border-radius:5px;cursor:pointer}.days31-puzzle button.is-placed{background:#8b3b59;transform:scale(.92)}.days31-puzzle.is-complete{filter:drop-shadow(0 0 12px #d9bc85)}
+.days31-quiz{display:grid;gap:7px}.days31-quiz strong{color:#f2c8dc;margin-top:8px}.days31-rats-stage{text-align:center}.days31-rats-stage p{font-size:.8rem}.days31-vinyl-demo,.days31-fireworks,.days31-moon-demo{text-align:center;font-size:2rem;color:#f2c8dc}.days31-moon-demo span{font-size:4rem;text-shadow:0 0 25px #d9bc85}.days31-coupon,.days31-demo-card{padding:15px;border:1px dashed #d9bc85;background:rgba(8,9,14,.35);border-radius:8px}.days31-heart-pop{position:absolute;font-size:2rem;color:#f2c8dc;animation:heartFloat 1.1s ease both}.days31-envelope{position:relative}.days31-seal{display:grid;place-items:center;width:36px;height:36px;margin:-30px auto 10px;border-radius:50%;background:#8b3b59;color:#f8f5f2}.days31-typing{animation:typingReveal 1.2s steps(36,end) both;overflow:hidden;white-space:nowrap}
+@keyframes giftSweep{to{transform:translateX(120%)}}@keyframes giftRevealCopy{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@keyframes typingReveal{from{max-width:0}to{max-width:100%}}@keyframes heartFloat{from{opacity:0;transform:translateY(20px) scale(.6)}to{opacity:1;transform:translateY(-28px) scale(1.2)}}
+.days31-game-frame{width:100%;margin-top:8px}.days31-game-frame__label{margin:0 0 8px!important;color:#e4d2df!important;font-size:.82rem!important}.days31-game-frame iframe{display:block;width:100%;height:min(660px,70vh);min-height:470px;border:1px solid rgba(217,188,133,.28);border-radius:14px;background:#11121d}.days31-scene--puzzle .days31-game-frame iframe{height:min(720px,76vh)}
+@media(max-width:680px){.days31-opening{min-height:250px}.days31-opening__box{width:145px;height:90px}.days31-opening__lid{width:170px}.days31-opening__content img{width:92px;height:92px}.days31-opening.is-opened .days31-opening__content{transform:translateY(-66px) scale(1.18)}.days31-typing{white-space:normal;animation:none}}
+.days31-scene--prologue .days31-opening__content{bottom:38px}
+.days31-scene--prologue .days31-opening__content .days31-prologue-image{width:min(330px,72vw);height:auto;max-height:340px;object-fit:contain}
+.days31-scene--prologue .days31-scene__copy{display:none!important}
+.days31-opening__content .days31-coupon-art{width:min(280px,72vw);height:auto;max-height:250px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.days31-opening__content .days31-coupon-art--2{transform:rotate(-1.6deg)}.days31-opening__content .days31-coupon-art--16{transform:rotate(1.4deg)}.days31-opening__content .days31-coupon-art--24{transform:rotate(-1deg)}
+.days31-opening__content{left:50%;z-index:7;transform:translate(-50%,35px) scale(.55)}
+.days31-opening.is-opened .days31-opening__content{z-index:7;transform:translate(-50%,-80px) scale(1.35)}
+.days31-opening.is-opened .days31-opening__content{transform:translate(-50%,-12px) scale(1.08)}
+.days31-scene:has(.days31-coupon-art) .days31-scene__copy{display:none!important}
+@media(max-width:680px){.days31-scene--prologue .days31-opening__content .days31-prologue-image{width:min(280px,82vw);max-height:290px}}
+@media(max-width:680px){.days31-opening.is-opened .days31-opening__content{transform:translate(-50%,-66px) scale(1.18)}}
+@media(max-width:680px){.days31-opening.is-opened .days31-opening__content{transform:translate(-50%,-8px) scale(1.02)}}
+.days31-opening__box{bottom:0}
+.days31-opening.is-opened .days31-opening__box{transform:translateY(46px) scale(.9)}
+.days31-opening.is-opened .days31-opening__content{transform:translate(-50%,15px) scale(1.08)}
+.days31-opening.is-opened .days31-opening__content{transform:translate(-50%,38px) scale(1.08)}
+.days31-scene__open{transform:translateY(34px)}
+@media(max-width:680px){.days31-opening.is-opened .days31-opening__content{transform:translate(-50%,12px) scale(1.02)}.days31-opening.is-opened .days31-opening__box{transform:translateY(38px) scale(.9)}.days31-scene__open{transform:translateY(12px)}}
+@media(max-width:680px){.days31-opening.is-opened .days31-opening__content{transform:translate(-50%,30px) scale(1.02)}.days31-scene__open{transform:translateY(28px)}}
+.days31-scene--prologue,.days31-scene:has(.days31-coupon-art){grid-template-rows:330px auto}
+.days31-scene--prologue .days31-opening,.days31-scene:has(.days31-coupon-art) .days31-opening{min-height:330px;overflow:visible}
+.days31-scene__open{bottom:8px;transform:none!important}
+@media(max-width:680px){.days31-scene--prologue,.days31-scene:has(.days31-coupon-art){grid-template-rows:315px auto}.days31-scene--prologue .days31-opening,.days31-scene:has(.days31-coupon-art) .days31-opening{min-height:315px}}
 [data-experience-tab="tulips"]{display:inline-flex!important;align-items:center!important;gap:10px!important;padding:13px 20px!important;border:2px solid #d95791!important;border-radius:999px!important;background:#ffe1eb!important;color:#7d3452!important;font-size:1rem!important;font-weight:800!important;box-shadow:0 0 0 4px rgba(217,87,145,.12),0 10px 24px rgba(217,87,145,.25)!important;transform:translateY(-2px)!important}[data-experience-tab="tulips"]::before{content:"✿";display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#d95791;color:#fff;font-size:13px;line-height:1}[data-experience-tab="tulips"]:hover,[data-experience-tab="tulips"][aria-selected="true"]{background:#f7b9cf!important;color:#6d2948!important;box-shadow:0 0 0 5px rgba(217,87,145,.18),0 14px 30px rgba(217,87,145,.34)!important}

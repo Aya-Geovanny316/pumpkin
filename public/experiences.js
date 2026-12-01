@@ -79,6 +79,7 @@
     '<section class="experience-panel" data-experience-panel="coloring" hidden><div class="experience-panel__head"><h3>Un mundito para colorear contigo ♡</h3><p>Elige un color y toca una zona. También puedes dibujar libremente con el pincel.</p></div><div class="coloring-layout"><div class="color-book"><div data-color-pages></div><div class="color-book__caption"><span data-color-title></span><span data-color-status></span></div><div class="page-nav"><button type="button" data-color-prev>‹ Anterior</button><span data-color-count></span><button type="button" data-color-next>Siguiente ›</button></div></div><aside class="color-tools" aria-label="Herramientas para colorear"><h4>Colores y herramientas</h4><div class="color-palette" data-color-palette></div><div class="tool-row"><button type="button" data-tool="fill" class="is-active">Rellenar</button><button type="button" data-tool="brush">Pincel</button><button type="button" data-tool="eraser">Borrador</button></div><div class="tool-row"><button type="button" data-tool-size="5">Fino</button><button type="button" data-tool-size="14">Medio</button><button type="button" data-tool-size="26">Grueso</button></div><div class="tool-row"><button type="button" data-color-undo>Deshacer</button><button type="button" data-color-redo>Rehacer</button><button type="button" data-color-save>Guardar</button><button type="button" data-color-export>Descargar PNG</button><button type="button" data-color-reset>Reiniciar</button></div><p class="color-status" data-color-tool-status>Selecciona una zona para comenzar.</p><p class="color-note">Tu progreso se guarda localmente en este dispositivo. La colaboración entre dispositivos requiere un backend en tiempo real.</p><div class="coloring-surprise" data-color-surprise hidden></div></aside></div></section></div></section>';
   music.insertAdjacentHTML('beforebegin', html);
   const experienceRoot = root.querySelector('.experiences');
+  experienceRoot.querySelector('.advent-panel .experience-panel__head p')?.remove();
   const tulipApp = document.querySelector('#eternal-tulips-app');
   const tulipSlot = experienceRoot.querySelector('.tulip-slot');
   if (tulipApp && tulipSlot) tulipSlot.append(tulipApp);
@@ -150,7 +151,16 @@
   const adventMirror = experienceRoot.querySelector('[data-mirror-shards]');
   const adventProgress = experienceRoot.querySelector('[data-advent-progress]');
   const adventCountdown = experienceRoot.querySelector('[data-advent-countdown]');
-  const adventMessages = CONFIG.advent.slice(0, 24);
+  const adventDates = ['30 de noviembre'].concat(Array.from({ length: 31 }, (_, index) => (index + 1) + ' de diciembre'));
+  const adventMessages = CONFIG.advent.concat([
+    'La Navidad también vive en los detalles que todavía nos faltan por compartir.',
+    'Que esta noche tenga un poquito de magia reservada para nosotros.',
+    'Te regalo otro recuerdo para guardar cerca del corazón.',
+    'Gracias por hacer especial cada estación del año.',
+    'Que las luces de diciembre te encuentren sonriendo.',
+    'Mi deseo para hoy es seguir construyendo historias contigo.',
+    'Cerramos diciembre con un abrazo y abrimos otro año para querernos.'
+  ]).slice(0, adventDates.length);
   const renderMirror = opened => {
     if (!adventMirror) return;
     adventMirror.innerHTML = '';
@@ -163,20 +173,24 @@
       shard.textContent = found ? '✦' : '·';
       adventMirror.append(shard);
     }
-    if (adventProgress) adventProgress.textContent = opened.length + ' / 24 recuerdos reunidos';
+    if (adventProgress) adventProgress.textContent = opened.length + ' / ' + adventMessages.length + ' recuerdos reunidos';
   };
   const updateAdventCountdown = () => {
     if (!adventCountdown) return;
+    if (typeof unlockAllAdventLocally !== 'undefined' && unlockAllAdventLocally) {
+      adventCountdown.textContent = 'Modo local: las ' + adventMessages.length + ' puertas están disponibles';
+      return;
+    }
     const now = new Date();
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guatemala', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false }).formatToParts(now);
     const get = type => Number(parts.find(part => part.type === type)?.value || 0);
     const currentDate = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
     const nextDoorDate = get('month') === 11 && get('day') === 30
-      ? Date.UTC(get('year'), 11, 2)
+      ? Date.UTC(get('year'), 11, 1)
       : Date.UTC(get('year'), get('month') - 1, get('day') + 1);
     const remaining = Math.max(0, nextDoorDate - currentDate);
     if ((get('month') === 12 && get('day') >= 24) || get('month') === 1) {
-      adventCountdown.textContent = 'Las 24 puertas están disponibles';
+      adventCountdown.textContent = 'Las ' + adventMessages.length + ' puertas están disponibles';
       return;
     }
     adventCountdown.textContent = 'Siguiente puerta en ' + String(Math.floor(remaining / 3600000)).padStart(2, '0') + ':' + String(Math.floor((remaining % 3600000) / 60000)).padStart(2, '0') + ':' + String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0');
@@ -208,27 +222,37 @@
   const adventYear = Number(adventParts.find(part => part.type === 'year').value);
   const adventMonth = Number(adventParts.find(part => part.type === 'month').value);
   const adventDay = Number(adventParts.find(part => part.type === 'day').value);
-  const adventActive = (adventYear === 2026 && adventMonth === 11 && adventDay === 30) || (adventYear === 2026 && adventMonth === 12) || (adventYear === 2027 && adventMonth === 1 && adventDay <= 3);
-  const adventMaxDay = adventYear === 2026 && adventMonth === 11 ? 1 : adventYear === 2026 && adventMonth === 12 ? Math.min(adventDay, adventMessages.length) : adventMessages.length;
+  const unlockAllAdventLocally = false;
+  const adventActive = unlockAllAdventLocally || (adventYear === 2026 && adventMonth === 11 && adventDay === 30) || (adventYear === 2026 && adventMonth === 12) || (adventYear === 2027 && adventMonth === 1 && adventDay <= 3);
+  const adventMaxDay = unlockAllAdventLocally ? adventMessages.length : adventYear === 2026 && adventMonth === 11 ? 1 : adventYear === 2026 && adventMonth === 12 ? Math.min(adventDay + 1, adventMessages.length) : adventMessages.length;
   if (!adventActive) {
     adventTab.hidden = true;
     adventPanel.hidden = true;
   } else {
-    adventStatus.textContent = adventMonth === 11 ? 'Una pequeña sorpresa para comenzar: hoy puedes abrir la puerta 1.' : adventMonth === 1 ? 'Todas las puertas ya están disponibles. Feliz año nuevo.' : 'Puedes abrir hasta la puerta ' + adventMaxDay + ' de ' + adventMessages.length + '.';
+    adventStatus.textContent = adventMonth === 11 ? 'Una pequeña sorpresa para comenzar: hoy puedes abrir la puerta del 30 de noviembre.' : adventMonth === 1 ? 'Todas las puertas ya están disponibles. Feliz año nuevo.' : 'Puedes abrir hasta la puerta ' + adventMaxDay + ' de ' + adventMessages.length + '.';
     const openedAdvent = storage('mi-calabacita-advent-opened') || [];
     renderMirror(openedAdvent);
     updateAdventCountdown();
     window.setInterval(updateAdventCountdown, 1000);
     adventMessages.forEach((message, index) => {
       const day = index + 1;
+      const calendarDate = adventDates[index];
       const button = document.createElement('button');
       const alreadyOpened = openedAdvent.includes(day);
       const unlocked = day <= adventMaxDay;
       button.type = 'button';
       button.className = 'advent__day' + (alreadyOpened ? ' is-opened' : '');
       button.disabled = !unlocked;
+      button.title = unlocked ? 'Abrir ' + calendarDate : 'Se desbloquea el ' + calendarDate;
+      if (index === 0) button.dataset.calendarDate = calendarDate;
       button.setAttribute('aria-label', unlocked ? 'Abrir puerta ' + day : 'La puerta ' + day + ' se abre el ' + day + ' de diciembre');
       button.innerHTML = '<span class="advent__door-number">' + String(day).padStart(2, '0') + '</span><span class="advent__door-mark">✦</span>';
+      if (index === 0) {
+        const doorNumber = button.querySelector('.advent__door-number');
+        const doorMark = button.querySelector('.advent__door-mark');
+        if (doorNumber) doorNumber.textContent = '30';
+        if (doorMark) doorMark.textContent = 'NOV';
+      }
       button.addEventListener('click', () => {
         if (!unlocked) return;
         if (!openedAdvent.includes(day)) { openedAdvent.push(day); save('mi-calabacita-advent-opened', openedAdvent); }
@@ -239,6 +263,7 @@
         adventDate.textContent = 'Puerta ' + day + ' · Diciembre';
         adventTitle.textContent = day === 25 ? 'Feliz Navidad, mi amor' : 'Un detalle para ti';
         adventText.textContent = message;
+        adventDate.textContent = calendarDate;
         if (day === 1) {
           showAdventDayOne();
         } else {
@@ -251,6 +276,155 @@
     });
   }
   adventClose.addEventListener('click', () => adventModal.close());
+
+  // 31 Days of You package: keeps the existing calendar shell and adds configured scenes on demand.
+  const init31DaysCalendar = async () => {
+    try {
+      const response = await fetch('31-days-of-you/config/calendar.json?v=20261130-day-swap-1', { cache: 'no-store' });
+      if (!response.ok) return;
+      const packageConfig = await response.json();
+      const packageRoot = '31-days-of-you/';
+      // Reutilizamos el calendario antiguo: su ambientación, emojis y pistas
+      // siguen siendo la interfaz visible; el paquete nuevo aporta el contenido.
+      const packageGrid = adventPanel;
+      const grid = adventGrid;
+      grid.innerHTML = '';
+      const openedKey = 'mi-calabacita-31-days-opened-v1';
+      const opened = storage(openedKey) || [];
+      const preview = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('preview');
+      const getGuatemalaDate = () => {
+        const parts = new Intl.DateTimeFormat('en-US', { timeZone: packageConfig.timezone, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+        return { year: Number(parts.find(part => part.type === 'year').value), month: Number(parts.find(part => part.type === 'month').value), day: Number(parts.find(part => part.type === 'day').value) };
+      };
+      const nowDate = getGuatemalaDate();
+      const unlockThroughPackageDay = nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1) ? 25 : nowDate.year === packageConfig.year && nowDate.month === 12 ? Math.min(nowDate.day, 25) : 0;
+      const canOpen = item => item.day <= unlockThroughPackageDay || preview || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
+      const playPackageSound = name => { const audio = new Audio(packageRoot + 'assets/audio/' + name + '.wav'); audio.volume = .32; void audio.play().catch(() => undefined); };
+      const modal = document.createElement('dialog');
+      modal.className = 'gift-modal days31-modal';
+      modal.innerHTML = '<div class="gift-modal__content"><button class="days31-modal__close" type="button" aria-label="Cerrar">×</button><div data-days31-scene></div></div>';
+      document.body.append(modal);
+      const sceneHost = modal.querySelector('[data-days31-scene]');
+      const sceneMarkup = item => {
+        const specialCoupon = { 2: 'media/coupons/01_vale_skin_lol.png', 16: 'media/coupons/02_vale_date.png', 24: 'media/coupons/03_vale_100_dolares.png' }[item.day]; const icon = specialCoupon || packageRoot + item.icon;
+        const background = item.type === 'cinema' ? ' style="--scene-bg:url(' + packageRoot + 'assets/backgrounds/forks.svg)"' : item.type === 'moon' || item.type === 'star' ? ' style="--scene-bg:url(' + packageRoot + 'assets/backgrounds/celestial.svg)"' : ' style="--scene-bg:url(' + packageRoot + 'assets/backgrounds/winter.svg)"';
+        return '<article class="days31-scene days31-scene--' + item.type + '"' + background + '><div class="days31-opening" data-gift-opening><div class="days31-opening__light"></div><div class="days31-opening__content" data-gift-content><img src="' + icon + '" alt="" class="days31-scene__icon' + (specialCoupon ? ' days31-coupon-art days31-coupon-art--' + item.day : '') + '"></div><div class="days31-opening__box"><span class="days31-opening__lid"></span><span class="days31-opening__ribbon"></span><span class="days31-opening__front"></span></div><div class="days31-opening__particles" aria-hidden="true">✦　♡　✦　♡　✦</div><button class="experience-btn days31-scene__open" type="button">Abrir el regalo</button></div><div class="days31-scene__copy" data-gift-reveal hidden><span class="days31-kicker">Día ' + String(item.day).padStart(2, '0') + ' · ' + item.date + '</span><h3>' + item.title + '</h3><p>' + item.description + '</p><div class="days31-scene__interactive" data-scene-interactive></div><button class="experience-btn days31-scene__action" type="button">Repetir experiencia</button></div></article>';
+      };
+      const addSceneInteraction = (item, scene) => {
+        const interactive = scene.querySelector('[data-scene-interactive]');
+        const opening = scene.querySelector('[data-gift-opening]');
+        const reveal = scene.querySelector('[data-gift-reveal]');
+        const action = scene.querySelector('.days31-scene__action');
+        const openButton = scene.querySelector('.days31-scene__open');
+        const revealExperience = () => {
+          openButton.hidden = true;
+          opening.classList.add('is-opened');
+          playPackageSound('open');
+          window.setTimeout(() => { reveal.hidden = false; reveal.classList.add('is-visible'); buildExperience(item, scene); }, 900);
+        };
+        openButton.addEventListener('click', revealExperience);
+        action.addEventListener('click', () => { if (scene._removeGameMessage) scene._removeGameMessage(); opening.classList.remove('is-opened'); reveal.hidden = true; reveal.classList.remove('is-visible'); interactive.innerHTML = ''; openButton.hidden = false; openButton.disabled = false; });
+        const buildExperience = (gift, host) => {
+          if ([2, 16, 24].includes(gift.day)) return;
+          const embeddedDay = { 1: 5, 6: 6, 11: 11, 16: 16, 23: 23, 27: 27 }[gift.day];
+          if (embeddedDay) {
+            interactive.innerHTML = '<div class="days31-game-frame"><iframe title="' + gift.title + '" src="calendar-games/index.html?day=' + embeddedDay + '" loading="eager" allow="fullscreen" data-calendar-game-frame></iframe></div>';
+            const frame = interactive.querySelector('[data-calendar-game-frame]');
+            const onGameMessage = event => {
+              if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+              if (!event.data || event.data.type !== 'calendar:game-complete' || Number(event.data.day) !== embeddedDay) return;
+              save('mi-calabacita-game-complete-' + embeddedDay, true);
+              scene.classList.add('is-complete');
+              interactive.insertAdjacentHTML('beforeend', '<p class="days31-note">Experiencia completada. Puedes volver a jugarla cuando quieras. ♡</p>');
+              playPackageSound('success');
+            };
+            window.addEventListener('message', onGameMessage);
+            scene._removeGameMessage = () => window.removeEventListener('message', onGameMessage);
+            return;
+          }
+          const rats = gift.type === 'rats' ? '<img class="days31-scene__rats" src="' + packageRoot + 'assets/characters/rats.svg" alt="Dos ratitas románticas con bufandas">' : '';
+          const defaults = {
+            envelope: '<div class="days31-letter days31-envelope" data-letter><span class="days31-seal">♥</span><p class="days31-typing">Para ti, con todo mi amor. Gracias por hacer diciembre más bonito. ♡</p></div>',
+            letters: '<div class="days31-letter"><p>Ábreme cuando necesites recordar que siempre hay un lugar para ti.</p></div>',
+            rats: '<div class="days31-rats-stage">' + rats + '<p>Toca a las ratitas para acercarlas y formar un corazón.</p></div>',
+            puzzle: '<div class="days31-puzzle" data-puzzle></div><button class="experience-btn" data-puzzle-reset>Mezclar de nuevo</button>',
+            quiz: '<div class="days31-quiz"><p>¿Qué palabra describe mejor este calendario?</p><button class="experience-btn" data-answer="no">Un lunes</button><button class="experience-btn" data-answer="yes">Una historia de amor</button><strong data-quiz-result></strong></div>',
+            moon: '<div class="days31-moon-demo"><span>☾</span><p>Configura una fecha especial para calcular su fase lunar.</p></div>',
+            ticket: '<div class="days31-coupon">Vale por una cita sorpresa ♡</div>',
+            mirror: '<div class="days31-scene__ascii">.,:;irsXA253hMHGS#9B&amp;@<br>THE DIVINE FEMININE<br>.,:;irsXA253hMHGS#9B&amp;@</div>',
+            vinyl: '<div class="days31-vinyl-demo">◉ <button class="experience-btn" data-play>Reproducir sonido</button></div>',
+            voice: '<div class="days31-vinyl-demo">◉ <button class="experience-btn" data-play>Escuchar mensaje</button></div>'
+          };
+          interactive.innerHTML = defaults[gift.type] || '<div class="days31-demo-card"><strong>Tu sorpresa está lista.</strong><p>Esta experiencia utiliza la ilustración, el sonido y la ambientación del día.</p><button class="experience-btn" data-sparkle>Descubrir</button></div>';
+          const ratArt = interactive.querySelector('.days31-scene__rats');
+          if (ratArt) ratArt.addEventListener('click', () => { ratArt.classList.toggle('is-embracing'); playPackageSound('sparkle'); interactive.insertAdjacentHTML('beforeend', '<span class="days31-heart-pop">♡</span>'); });
+          const puzzle = interactive.querySelector('[data-puzzle]');
+          if (puzzle) { puzzle.innerHTML = Array.from({ length: 9 }, (_, index) => '<button type="button" data-piece="' + index + '">' + (index + 1) + '</button>').sort(() => Math.random() - .5).join(''); puzzle.addEventListener('click', event => { const piece = event.target.closest('[data-piece]'); if (piece) { piece.classList.add('is-placed'); playPackageSound('click'); if (puzzle.querySelectorAll('.is-placed').length === 9) { puzzle.classList.add('is-complete'); playPackageSound('success'); } } }); }
+          const answer = interactive.querySelector('[data-answer="yes"]'); if (answer) answer.addEventListener('click', () => { interactive.querySelector('[data-quiz-result]').textContent = '¡Correcto! ♡'; playPackageSound('success'); });
+          const play = interactive.querySelector('[data-play]'); if (play) play.addEventListener('click', () => { playPackageSound('click'); play.textContent = 'Reproduciendo…'; });
+          const exportButton = interactive.querySelector('.days31-export'); if (exportButton) exportButton.addEventListener('click', () => { const blob = new Blob([interactive.querySelector('textarea').value], { type: 'text/plain;charset=utf-8' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'capsula-del-tiempo.txt'; link.click(); URL.revokeObjectURL(link.href); });
+        };
+      };
+      const openScene = item => {
+        if (!canOpen(item)) return;
+        if (!opened.includes(item.day)) { opened.push(item.day); save(openedKey, opened); }
+        const button = packageGrid.querySelector('[data-day="' + item.day + '"]');
+        if (button) button.classList.add('is-opened');
+        sceneHost.innerHTML = sceneMarkup(item);
+        addSceneInteraction(item, sceneHost.querySelector('.days31-scene'));
+        playPackageSound('open');
+        modal.showModal();
+      };
+      const prologueButton = document.createElement('button');
+      prologueButton.type = 'button';
+      prologueButton.className = 'advent__day days31-prologue-door';
+      prologueButton.innerHTML = '<span class="advent__door-number">30</span><span class="advent__door-mark">☾</span><small>NOV · Edward</small><span class="days31-door-label">' + (packageConfig.labels?.[0] || 'Regalo crepusculón') + '</span>';
+      prologueButton.title = 'Abrir el regalo de Edward del 30 de noviembre';
+      prologueButton.addEventListener('click', () => {
+        sceneHost.innerHTML = '<article class="days31-scene days31-scene--prologue"><div class="days31-opening" data-gift-opening><div class="days31-opening__light"></div><div class="days31-opening__content" data-gift-content><img class="days31-prologue-image" src="media/images/feliz-navidad-crepusculona-regalo.png" alt="Edward sostiene un regalo navideño"></div><div class="days31-opening__box"><span class="days31-opening__lid"></span><span class="days31-opening__ribbon"></span><span class="days31-opening__front"></span></div><div class="days31-opening__particles" aria-hidden="true">✦　♡　✦　♡　✦</div><button class="experience-btn days31-scene__open" type="button">Abrir el regalo</button></div><div class="days31-scene__copy" data-gift-reveal hidden><span class="days31-kicker">30 de noviembre · prólogo</span><h3>El verdadero comienzo</h3><p>Este regalo se conserva intacto como la entrada a los 31 días.</p><button class="experience-btn days31-scene__action" type="button">Repetir apertura</button></div></article>';
+        const scene = sceneHost.querySelector('.days31-scene');
+        const opening = scene.querySelector('[data-gift-opening]');
+        const reveal = scene.querySelector('[data-gift-reveal]');
+        const openButton = scene.querySelector('.days31-scene__open');
+        const repeatButton = scene.querySelector('.days31-scene__action');
+        const revealEdward = () => {
+          openButton.hidden = true;
+          opening.classList.add('is-opened');
+          playPackageSound('open');
+          window.setTimeout(() => {
+            reveal.hidden = false;
+            reveal.classList.add('is-visible');
+          }, 900);
+        };
+        openButton.addEventListener('click', revealEdward);
+        repeatButton.addEventListener('click', () => {
+          opening.classList.remove('is-opened');
+          reveal.hidden = true;
+          reveal.classList.remove('is-visible');
+          openButton.hidden = false;
+        });
+        modal.showModal();
+      });
+      grid.append(prologueButton);
+
+      const hintIcons = { envelope: '✉', rats: '♡', photo: '▧', vinyl: '◌', puzzle: '▦', apple: '🍎', devil: '♢', moon: '☾', ticket: '🎟', globe: '◎', game: '♧', mirror: '◈', letters: '✍', star: '★', frame: '▣', pet: '🐀', book: '▤', voice: '◉', map: '⌖', cinema: '▹', butterfly: '♧', house: '⌂', chest: '▣', tree: '♠', gift: '♢' };
+      packageConfig.days.forEach(item => {
+        const button = document.createElement('button');
+        const unlocked = canOpen(item); button.type = 'button'; button.dataset.day = item.day; button.className = 'advent__day days31-door' + (opened.includes(item.day) ? ' is-opened' : ''); button.disabled = !unlocked; button.innerHTML = '<span class="advent__door-number">' + String(item.day).padStart(2, '0') + '</span><span class="advent__door-mark">' + (hintIcons[item.type] || '✦') + '</span><small>' + (unlocked ? 'Abrir' : 'Bloqueado') + '</small>' + (unlocked ? '<span class="days31-door-label">' + (packageConfig.labels?.[item.day] || item.title) + '</span>' : ''); button.title = unlocked ? item.title : 'Se desbloquea el ' + item.date; button.addEventListener('click', () => openScene(item)); grid.append(button);
+      });
+      modal.querySelector('.days31-modal__close').addEventListener('click', () => modal.close());
+      modal.addEventListener('close', () => {
+        const activeScene = sceneHost.querySelector('.days31-scene');
+        if (activeScene && activeScene._removeGameMessage) activeScene._removeGameMessage();
+        const activeFrame = sceneHost.querySelector('[data-calendar-game-frame]');
+        if (activeFrame) activeFrame.src = 'about:blank';
+        sceneHost.replaceChildren();
+      });
+    } catch (error) {
+      console.warn('No se pudo cargar 31 Days of You', error);
+    }
+  };
+  void init31DaysCalendar();
 
   const openedGifts = storage('mi-calabacita-opened-gifts') || [];
   const giftList = experienceRoot.querySelector('[data-gift-list]');
