@@ -147,11 +147,11 @@
     adventStage.append(adventDayOneReveal);
     adventStatus.textContent = 'Tu primer regalo acaba de llegar desde la nieve.';
   };
-  adventPanel.querySelector('.experience-panel__head').insertAdjacentHTML('afterend', '<div class="advent-hero"><div class="advent-moon" aria-hidden="true"></div><div class="advent-mirror" aria-label="Espejo de nuestros recuerdos"><span class="advent-mirror__glow"></span><span class="advent-mirror__shards" data-mirror-shards></span></div><div class="advent-progress"><strong data-advent-progress>0 / 24 recuerdos reunidos</strong><span data-advent-countdown></span></div></div>');
+  adventPanel.querySelector('.experience-panel__head').insertAdjacentHTML('afterend', '<div class="advent-hero"><div class="advent-moon" aria-hidden="true"></div><div class="advent-mirror" aria-label="Espejo de nuestros recuerdos"><span class="advent-mirror__glow"></span><span class="advent-mirror__shards" data-mirror-shards></span></div><div class="advent-progress"><strong data-advent-progress>0 / 26 recuerdos reunidos</strong><span data-advent-countdown></span></div></div>');
   const adventMirror = experienceRoot.querySelector('[data-mirror-shards]');
   const adventProgress = experienceRoot.querySelector('[data-advent-progress]');
   const adventCountdown = experienceRoot.querySelector('[data-advent-countdown]');
-  const adventDates = ['30 de noviembre'].concat(Array.from({ length: 31 }, (_, index) => (index + 1) + ' de diciembre'));
+  const adventDates = ['30 de noviembre'].concat(Array.from({ length: 25 }, (_, index) => (index + 1) + ' de diciembre'));
   const adventMessages = CONFIG.advent.concat([
     'La Navidad también vive en los detalles que todavía nos faltan por compartir.',
     'Que esta noche tenga un poquito de magia reservada para nosotros.',
@@ -230,7 +230,9 @@
     adventPanel.hidden = true;
   } else {
     adventStatus.textContent = adventMonth === 11 ? 'Una pequeña sorpresa para comenzar: hoy puedes abrir la puerta del 30 de noviembre.' : adventMonth === 1 ? 'Todas las puertas ya están disponibles. Feliz año nuevo.' : 'Puedes abrir hasta la puerta ' + adventMaxDay + ' de ' + adventMessages.length + '.';
-    const openedAdvent = storage('mi-calabacita-advent-opened') || [];
+    const progressResetKey = 'mi-calabacita-advent-progress-v2';
+    const openedAdvent = storage(progressResetKey) ? (storage('mi-calabacita-advent-opened') || []) : [1];
+    if (!storage(progressResetKey)) { save('mi-calabacita-advent-opened', [1]); save(progressResetKey, true); }
     renderMirror(openedAdvent);
     updateAdventCountdown();
     window.setInterval(updateAdventCountdown, 1000);
