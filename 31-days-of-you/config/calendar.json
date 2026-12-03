@@ -22,23 +22,23 @@
     {
       "day": 2,
       "date": "2026-12-02",
-      "title": "Mis ratitas",
-      "type": "rats",
+      "title": "Audio de amor",
+      "type": "voice",
       "description": "Dos ratitas con bufandas se acercan y se abrazan al tocar la pantalla.",
       "icon": "assets/icons/day-02.svg",
       "message": "",
-      "media": [],
+      "media": ["assets/audio/day-03.mp4"],
       "collectible": "rats"
     },
     {
       "day": 3,
       "date": "2026-12-03",
-      "title": "Recuerdos favoritos",
-      "type": "photo",
+      "title": "Audio de amor",
+      "type": "voice",
       "description": "Polaroids giratorias con fotografías personales y mensajes.",
       "icon": "assets/icons/day-03.svg",
       "message": "",
-      "media": [],
+      "media": ["assets/audio/day-03.mp4"],
       "collectible": "photo"
     },
     {
@@ -46,22 +46,22 @@
       "date": "2026-12-04",
       "title": "Una canción para ti",
       "type": "vinyl",
-      "description": "Tocadiscos interactivo con audio local.",
+      "description": "",
       "icon": "assets/icons/day-04.svg",
       "message": "",
-      "media": [],
+      "media": ["assets/audio/day-04.mp3"],
       "collectible": "vinyl"
     },
     {
       "day": 5,
       "date": "2026-12-05",
-      "title": "Una carta para comenzar",
-      "type": "envelope",
-      "description": "Sobre con sello que se abre y revela una carta editable.",
-      "icon": "assets/icons/day-01.svg",
+      "title": "La proxima foto",
+      "type": "photo",
+      "description": "",
+      "icon": "assets/icons/day-05.svg",
       "message": "",
       "media": [],
-      "collectible": "puzzle"
+      "collectible": "photo"
     },
     {
       "day": 6,
@@ -77,20 +77,20 @@
     {
       "day": 7,
       "date": "2026-12-07",
-      "title": "Quemando al diablito",
-      "type": "devil",
-      "description": "Diablito animado que se disuelve en chispas y revela una dedicatoria.",
-      "icon": "assets/icons/day-07.svg",
+      "title": "hoy es 7 asi que tu regalo soy yo",
+      "type": "photo",
+      "description": "",
+      "icon": "assets/images/day-07.png",
       "message": "",
       "media": [],
-      "collectible": "devil"
+      "collectible": "photo"
     },
     {
       "day": 8,
       "date": "2026-12-08",
       "title": "La Luna de aquella noche",
       "type": "moon",
-      "description": "Fase lunar calculada a partir de una fecha configurable.",
+      "description": "La luna de aquel hermoso dia que te conoci",
       "icon": "assets/icons/day-08.svg",
       "message": "",
       "media": [],
