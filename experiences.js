@@ -291,10 +291,12 @@
       const packageGrid = adventPanel;
       const grid = adventGrid;
       grid.innerHTML = '';
-      const openedKey = 'mi-calabacita-31-days-opened-v1';
-      const opened = storage(openedKey) || [];
+      const openedKey = 'mi-calabacita-31-days-opened-v6';
+      const storedOpened = storage(openedKey);
+      const opened = storedOpened === null ? [0, 1, 2] : [...new Set((storedOpened || []).map(Number).filter(Number.isFinite))];
+      if (storedOpened === null) save(openedKey, opened);
       const unlockAllPackageLocally = false;
-      const preview = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('preview');
+      const preview = false;
       const getGuatemalaDate = () => {
         const parts = new Intl.DateTimeFormat('en-US', { timeZone: packageConfig.timezone, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
         return { year: Number(parts.find(part => part.type === 'year').value), month: Number(parts.find(part => part.type === 'month').value), day: Number(parts.find(part => part.type === 'day').value) };
@@ -346,13 +348,41 @@
             return;
           }
           const rats = gift.type === 'rats' ? '<img class="days31-scene__rats" src="' + packageRoot + 'assets/characters/rats.svg" alt="Dos ratitas románticas con bufandas">' : '';
+          if (gift.day === 7) {
+            interactive.replaceChildren();
+            return;
+          }
+          if (gift.day === 5) {
+            interactive.innerHTML = '<figure class="days31-polaroid"><div class="days31-polaroid__blank" role="img" aria-label="Espacio reservado para una foto futura"></div><figcaption>Aquí va a ir una foto de la próxima vez que estemos juntos</figcaption></figure>';
+            return;
+          }
+          if (gift.day === 4) {
+            const audioSource = packageRoot + (gift.media?.[0] || 'assets/audio/day-04.mp3');
+            interactive.innerHTML = '<div class="days31-vinyl-player"><div class="days31-vinyl-player__record"><span></span></div><strong>Amor de cine</strong><audio controls autoplay preload="metadata" src="' + audioSource + '">Tu navegador no puede reproducir esta canción.</audio></div>';
+            const vinyl = interactive.querySelector('.days31-vinyl-player');
+            const audio = interactive.querySelector('audio');
+            const syncVinyl = () => vinyl.classList.toggle('is-playing', !audio.paused && !audio.ended);
+            ['play', 'playing', 'pause', 'ended', 'emptied'].forEach(eventName => audio.addEventListener(eventName, syncVinyl));
+            void audio.play().catch(() => undefined);
+            return;
+          }
+          if ([2, 3].includes(gift.day)) {
+            const audioSource = packageRoot + (gift.media?.[0] || 'assets/audio/day-03.mp4');
+            interactive.innerHTML = '<div class="days31-cassette"><div class="days31-cassette__label"><span>Audio de amor</span><strong>Lado A · Para ti</strong></div><div class="days31-cassette__reels"><i></i><i></i></div><audio controls autoplay preload="metadata" src="' + audioSource + '">Tu navegador no puede reproducir este audio.</audio></div>';
+            void interactive.querySelector('audio').play().catch(() => undefined);
+            const cassette = interactive.querySelector('.days31-cassette');
+            const audio = interactive.querySelector('audio');
+            const syncCassette = () => cassette.classList.toggle('is-playing', !audio.paused && !audio.ended);
+            ['play', 'playing', 'pause', 'ended', 'emptied'].forEach(eventName => audio.addEventListener(eventName, syncCassette));
+            return;
+          }
           const defaults = {
             envelope: '<div class="days31-letter days31-envelope" data-letter><span class="days31-seal">♥</span><p class="days31-typing">Para ti, con todo mi amor. Gracias por hacer diciembre más bonito. ♡</p></div>',
             letters: '<div class="days31-letter"><p>Ábreme cuando necesites recordar que siempre hay un lugar para ti.</p></div>',
             rats: '<div class="days31-rats-stage">' + rats + '<p>Toca a las ratitas para acercarlas y formar un corazón.</p></div>',
             puzzle: '<div class="days31-puzzle" data-puzzle></div><button class="experience-btn" data-puzzle-reset>Mezclar de nuevo</button>',
             quiz: '<div class="days31-quiz"><p>¿Qué palabra describe mejor este calendario?</p><button class="experience-btn" data-answer="no">Un lunes</button><button class="experience-btn" data-answer="yes">Una historia de amor</button><strong data-quiz-result></strong></div>',
-            moon: '<div class="days31-moon-demo"><span>☾</span><p>Configura una fecha especial para calcular su fase lunar.</p></div>',
+            moon: '<div class="days31-moon-demo"><div class="days31-moon-orb" role="img" aria-label="Luna gibosa creciente, 95 por ciento iluminada"></div><div class="days31-moon-meta"><strong>28 de junio de 2026</strong><p>Luna gibosa creciente · 95% iluminada</p></div></div>',
             ticket: '<div class="days31-coupon">Vale por una cita sorpresa ♡</div>',
             mirror: '<div class="days31-scene__ascii">.,:;irsXA253hMHGS#9B&amp;@<br>THE DIVINE FEMININE<br>.,:;irsXA253hMHGS#9B&amp;@</div>',
             vinyl: '<div class="days31-vinyl-demo">◉ <button class="experience-btn" data-play>Reproducir sonido</button></div>',
@@ -370,17 +400,32 @@
       };
       const openScene = item => {
         if (!canOpen(item)) return;
-        if (!opened.includes(item.day)) { opened.push(item.day); save(openedKey, opened); }
+        if (!opened.includes(item.day)) {
+          opened.push(Number(item.day));
+          save(openedKey, [...new Set(opened)]);
+        }
         const button = packageGrid.querySelector('[data-day="' + item.day + '"]');
-        if (button) button.classList.add('is-opened');
+        if (button) {
+          button.classList.add('is-opened');
+          if (!button.querySelector('.days31-door-label')) {
+            const label = document.createElement('span');
+            label.className = 'days31-door-label';
+            label.textContent = [2, 3].includes(item.day) ? 'Audio de amor' : packageConfig.labels?.[item.day] || item.title;
+            button.append(label);
+          }
+        }
         sceneHost.innerHTML = sceneMarkup(item);
         addSceneInteraction(item, sceneHost.querySelector('.days31-scene'));
+        if ([2, 3].includes(item.day)) {
+          sceneHost.querySelector('.days31-scene__copy > h3').textContent = 'Audio de amor';
+          sceneHost.querySelector('.days31-scene__copy > p').textContent = 'Un audio de amor para escuchar cuando quieras sentirme cerca.';
+        }
         playPackageSound('open');
         modal.showModal();
       };
       const prologueButton = document.createElement('button');
       prologueButton.type = 'button';
-      prologueButton.className = 'advent__day days31-prologue-door';
+      prologueButton.className = 'advent__day days31-prologue-door is-opened';
       prologueButton.innerHTML = '<span class="advent__door-number">30</span><span class="advent__door-mark">☾</span><small>NOV · Edward</small><span class="days31-door-label">' + (packageConfig.labels?.[0] || 'Regalo crepusculón') + '</span>';
       prologueButton.title = 'Abrir el regalo de Edward del 30 de noviembre';
       prologueButton.addEventListener('click', () => {
@@ -410,11 +455,12 @@
       });
       grid.append(prologueButton);
 
-      const hintIcons = { envelope: '✉', rats: '♡', photo: '▧', vinyl: '◌', puzzle: '▦', apple: '🍎', devil: '♢', moon: '☾', ticket: '🎟', globe: '◎', game: '♧', mirror: '◈', letters: '✍', star: '★', frame: '▣', pet: '🐀', book: '▤', voice: '◉', map: '⌖', cinema: '▹', butterfly: '♧', house: '⌂', chest: '▣', tree: '♠', gift: '♢' };
+      const hintIcons = { envelope: '✉', rats: '♡', photo: '▧', vinyl: '◌', puzzle: '▦', apple: '🍎', devil: '♢', moon: '☾', ticket: '🎟', globe: '◎', game: '♧', mirror: '◈', letters: '✍', star: '★', frame: '▣', pet: '🐀', book: '▤', voice: '📼', map: '⌖', cinema: '▹', butterfly: '♧', house: '⌂', chest: '▣', tree: '♠', gift: '♢' };
       packageConfig.days.forEach(item => {
         const button = document.createElement('button');
-        const unlocked = canOpen(item); button.type = 'button'; button.dataset.day = item.day; button.className = 'advent__day days31-door' + (opened.includes(item.day) ? ' is-opened' : ''); button.disabled = !unlocked; button.innerHTML = '<span class="advent__door-number">' + String(item.day).padStart(2, '0') + '</span><span class="advent__door-mark">' + (hintIcons[item.type] || '✦') + '</span><small>' + (unlocked ? 'Abrir' : 'Bloqueado') + '</small>' + (unlocked ? '<span class="days31-door-label">' + (packageConfig.labels?.[item.day] || item.title) + '</span>' : ''); button.title = unlocked ? item.title : 'Se desbloquea el ' + item.date; button.addEventListener('click', () => openScene(item)); grid.append(button);
+        const unlocked = canOpen(item); const isOpened = opened.includes(item.day); button.type = 'button'; button.dataset.day = item.day; button.className = 'advent__day days31-door' + (isOpened ? ' is-opened' : ''); button.disabled = !unlocked; button.innerHTML = '<span class="advent__door-number">' + String(item.day).padStart(2, '0') + '</span><span class="advent__door-mark">' + (hintIcons[item.type] || '✦') + '</span><small>' + (unlocked ? 'Abrir' : 'Bloqueado') + '</small>' + (isOpened ? '<span class="days31-door-label">' + (packageConfig.labels?.[item.day] || item.title) + '</span>' : ''); button.title = isOpened ? item.title : unlocked ? 'Abrir el regalo del día ' + item.day : 'Se desbloquea el ' + item.date; button.addEventListener('click', () => openScene(item)); grid.append(button);
       });
+      grid.querySelectorAll('.days31-door:not(.is-opened) .days31-door-label').forEach(label => label.remove());
       modal.querySelector('.days31-modal__close').addEventListener('click', () => modal.close());
       modal.addEventListener('close', () => {
         const activeScene = sceneHost.querySelector('.days31-scene');
