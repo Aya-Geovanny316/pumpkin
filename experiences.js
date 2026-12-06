@@ -333,7 +333,7 @@
           if ([2, 16, 24].includes(gift.day)) return;
           const embeddedDay = { 1: 5, 6: 6, 11: 11, 16: 16, 23: 23, 27: 27 }[gift.day];
           if (embeddedDay) {
-            interactive.innerHTML = '<div class="days31-game-frame"><iframe title="' + gift.title + '" src="calendar-games/index.html?day=' + embeddedDay + '" loading="eager" allow="fullscreen" data-calendar-game-frame></iframe></div>';
+            interactive.innerHTML = '<div class="days31-game-frame"><iframe title="' + gift.title + '" src="calendar-games/index.html?day=' + embeddedDay + '&v=twilight-images-2" loading="eager" allow="fullscreen" data-calendar-game-frame></iframe></div>';
             const frame = interactive.querySelector('[data-calendar-game-frame]');
             const onGameMessage = event => {
               if (event.origin !== location.origin || event.source !== frame.contentWindow) return;

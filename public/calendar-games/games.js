@@ -56,6 +56,39 @@ quiz=function(bank){let questionIndex=0,score=0,items=shuffle([...bank]);const t
 const finalTwilightImageObserver=new MutationObserver(()=>{if(current!==6)return;const target=$('#game'),heading=target&&target.querySelector('h3'),image=target&&target.querySelector('[data-twilight-image]');if(!target)return;if(!heading){target.querySelectorAll('[data-twilight-image]').forEach(item=>{item.hidden=true});return}if(image){const index=Math.max(0,twilight.findIndex(item=>item[0]===heading.textContent));const selected=twilightImagePool[index%twilightImagePool.length];image.hidden=false;image.src=selected[0];image.alt=selected[1]}});finalTwilightImageObserver.observe(document.body,{childList:true,subtree:true});
 const twilightQuestionArt=(index,label)=>{const themes=[['La autora de la saga','AUTORA','#c9a2ba','PLUMA'],['Bosque lluvioso de Forks','FORKS','#6f9b91','PINOS'],['Estado de Washington','WASHINGTON','#89a8c5','MAPA'],['Bella Swan','BELLA','#d79eb4','B'],['Edward Cullen','EDWARD','#8b91bd','E'],['Luna Nueva','LUNA NUEVA','#9ca4c4','LUNA'],['Eclipse','ECLIPSE','#b86f88','ECLIPSE'],['Amanecer','AMANECER','#d9bc85','AJEDREZ'],['La voz de Edward','EDWARD POV','#a98bc3','VOZ'],['Jacob Black','JACOB','#a86c62','LOBO'],['Los Volturi','VOLTURI','#77758f','V'],['La manzana roja','MANZANA','#c94f63','MANZANA'],['La cinta roja','CINTA ROJA','#c94f63','CINTA'],['El ajedrez','AJEDREZ','#d9bc85','REY'],['Bree Tanner','BREE TANNER','#d79eb4','BREE']];const theme=themes[index%themes.length];const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#131923"/><stop offset="1" stop-color="'+theme[2]+'"/></linearGradient></defs><rect width="640" height="360" rx="24" fill="url(#g)"/><circle cx="520" cy="82" r="54" fill="#f8edf2" opacity=".82"/><path d="M0 290 Q110 210 220 286 T440 270 T640 250 V360 H0Z" fill="#0b121b" opacity=".82"/><path d="M80 286 L130 145 180 286 M190 286 L245 125 300 286 M410 286 L468 135 526 286" fill="#182f35" opacity=".92"/><circle cx="130" cy="145" r="7" fill="'+theme[2]+'"/><circle cx="245" cy="125" r="7" fill="'+theme[2]+'"/><circle cx="468" cy="135" r="7" fill="'+theme[2]+'"/><text x="390" y="245" fill="#fff7fb" font-family="Georgia,serif" font-size="34" font-weight="bold">'+theme[3]+'</text><text x="32" y="54" fill="#fff7fb" font-family="Georgia,serif" font-size="24">CREPÚSCULO</text><text x="32" y="315" fill="#fff7fb" font-family="Georgia,serif" font-size="30" font-weight="bold">'+theme[1]+'</text><text x="32" y="341" fill="#f7dbe6" font-family="Arial,sans-serif" font-size="13">Ilustración relacionada con esta pregunta</text></svg>';return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
 const localTwilightImageObserver=new MutationObserver(()=>{if(current!==6)return;const target=$('#game'),heading=target&&target.querySelector('h3'),image=target&&target.querySelector('[data-twilight-image]');if(!target)return;if(!heading){target.querySelectorAll('[data-twilight-image]').forEach(item=>{item.hidden=true});return}if(image){const index=Math.max(0,twilight.findIndex(item=>item[0]===heading.textContent));image.hidden=false;image.src=twilightQuestionArt(index,heading.textContent);image.alt='Ilustración relacionada: '+heading.textContent}});localTwilightImageObserver.observe(document.body,{childList:true,subtree:true});
+localTwilightImageObserver.disconnect();
+twilightImagePool.splice(0,twilightImagePool.length,
+  ['https://static.wikia.nocookie.net/biblioteca-virtual-de-literatura/images/b/b4/Saga_Crep%C3%BAsculo.jpg/revision/latest?cb=20211010061230&path-prefix=es','Portada de Crepusculo'],
+  ['https://static.wikia.nocookie.net/biblioteca-virtual-de-literatura/images/b/b4/Saga_Crep%C3%BAsculo.jpg/revision/latest?cb=20211010061230&path-prefix=es','Portada de Crepusculo'],
+  ['https://i.redd.it/78ogogom9wlg1.jpeg','Imagen de Crepusculo'],
+  ['https://img.pacifiko.com/PROD/resize/1/500x500/NDgwOWQ4NG.jpg','Imagen de Crepusculo'],
+  ['https://static.wikia.nocookie.net/biblioteca-virtual-de-literatura/images/b/b4/Saga_Crep%C3%BAsculo.jpg/revision/latest?cb=20211010061230&path-prefix=es','Portada de Crepusculo'],
+  ['https://i.pinimg.com/736x/f2/33/6c/f2336c99b092e1e15bef7b30cd90d672.jpg','Imagen de Crepusculo'],
+  ['https://static.wikia.nocookie.net/biblioteca-virtual-de-literatura/images/b/b4/Saga_Crep%C3%BAsculo.jpg/revision/latest?cb=20211010061230&path-prefix=es','Portada de Crepusculo'],
+  ['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSkwQETP-iQmOwnnR6GXg6LyCxfu33rs-QGs12NgUty-ppcyvbVCnyVwA&s=10','Imagen de Crepusculo'],
+  ['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0q1UHopLi3n42XUxJizb4nM1eqtkfon6Exume2ShWX0_aF0k_EzqXNJJP&s=10','Imagen de Crepusculo'],
+  ['https://m.media-amazon.com/images/M/MV5BNjBlY2M2MTctMzU3Yi00MTY3LTlkMTAtMzhlMzY1YjZlYTA2XkEyXkFqcGc@._V1_.jpg','Imagen de Crepusculo'],
+  ['https://i.imgflip.com/3n1122.jpg','Meme de Crepusculo'],
+  ['https://static.wikia.nocookie.net/biblioteca-virtual-de-literatura/images/b/b4/Saga_Crep%C3%BAsculo.jpg/revision/latest?cb=20211010061230&path-prefix=es','Portada de Crepusculo'],
+  ['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4k0pPgDhrYNLie4E1Rsb60LEzn954tC6Z5irJou4mTw&s=10','Imagen de Crepusculo'],
+  ['https://i.pinimg.com/736x/27/6f/57/276f5739778e2bad693d68093538858b.jpg','Imagen de Crepusculo'],
+  ['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwDt6fo0Oc1_ayelqOHKD5DTY6odZ-3QVh7z6wW35LzOaqbKgNlh_5-aE&s=10','Imagen de Crepusculo']
+);
+const bookQuestionIndexes=[0,5,6,7,8,11,12,13,14];
+const bookCoverImage=twilightImagePool[0];
+twilightImagePool[0]=twilightImagePool[14];
+const bookQuestionsImage=['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgZpb6OC9kFZIUBRB4aQZW2I8aQloPp6SnoXfbArahM7LHX2v2A_2-EckS&s=10','Imagen relacionada con los libros'];
+bookQuestionIndexes.slice(1).forEach(index=>{twilightImagePool[index]=bookQuestionsImage});
+twilightImagePool[10]=['https://i.redd.it/78ogogom9wlg1.jpeg','Imagen de los Volturi'];
+twilightImagePool[1]=['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJBO9T-7HSxxISh9h1iGdZ8SKX-Isb5X_-GAZ7opsFWWsBXpHVxbGGFbtz&s=10','Imagen de Forks'];
+twilightImagePool[2]=twilightImagePool[1];
+twilightImagePool[9]=['https://i.pinimg.com/736x/2f/65/4f/2f654f47194eb46a8cfdc96ca55e70c2.jpg','Jacob Black'];
+twilightImagePool[3]=['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs_UnZqpyXlyZNMp9ItHm72u2Q36sZAySC-ss2hTnLntS0gMOgn-lPf40&s=10','Bella Swan'];
+twilightImagePool[4]=['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_aZcmYKf-F_im42oiYp9ZYJMg4iCNMXOvb9HvSuGJFQ&s=10','Edward Cullen'];
+twilightImagePool[14]=['https://i.pinimg.com/736x/27/6f/57/276f5739778e2bad693d68093538858b.jpg','Bree Tanner'];
+const visibleTwilightQuestion=document.querySelector('#game h3');
+const visibleTwilightImage=document.querySelector('[data-twilight-image]');
+if(current===6&&visibleTwilightQuestion&&visibleTwilightImage){const visibleIndex=Math.max(0,twilight.findIndex(item=>item[0]===visibleTwilightQuestion.textContent));const visibleImage=twilightImagePool[visibleIndex%twilightImagePool.length];visibleTwilightImage.src=visibleImage[0];visibleTwilightImage.alt=visibleImage[1]}
 ;(function () {
   if (new URLSearchParams(window.location.search).get('day') !== '11') return;
   const startedAt = performance.now();
@@ -70,9 +103,32 @@ const localTwilightImageObserver=new MutationObserver(()=>{if(current!==6)return
   window.setTimeout(step, 0);
 })();
 ;(function () {
+  const style = document.createElement('style');
+  style.textContent = '.twilight-question-art{height:min(360px,55vh);max-height:none;object-fit:contain;background:#151822}';
+  document.head.append(style);
+})();
+;(function () {
   if (typeof current === 'undefined' || current !== 11) return;
   const script = document.createElement('script');
   script.src = 'pixel-platform.js';
   script.onload = () => { if (typeof window.pixelPlatform === 'function') { platform = window.pixelPlatform; show(11); } };
   document.head.append(script);
+})();
+;(function () {
+  if (typeof current === 'undefined' || current !== 6) return;
+  const target = document.querySelector('#game');
+  if (!target) return;
+  const updateQuizFinish = () => {
+    const heading = target.querySelector('h2');
+    if (!heading || !heading.textContent.includes('respuestas correctas')) return;
+    [...target.querySelectorAll('button')].find(button => button.textContent.includes('Guardar certificado'))?.remove();
+    if (!target.querySelector('[data-quiz-voucher]')) {
+      const message = document.createElement('p');
+      message.dataset.quizVoucher = 'true';
+      message.textContent = '¡Felicidades! Ganaste un vale por hacerme ver una película sin que yo diga que no.';
+      target.append(message);
+    }
+  };
+  new MutationObserver(updateQuizFinish).observe(target, { childList: true, subtree: true });
+  updateQuizFinish();
 })();
