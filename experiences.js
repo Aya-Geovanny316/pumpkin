@@ -295,7 +295,7 @@
       const storedOpened = storage(openedKey);
       const opened = storedOpened === null ? [0, 1, 2] : [...new Set((storedOpened || []).map(Number).filter(Number.isFinite))];
       if (storedOpened === null) save(openedKey, opened);
-      const unlockAllPackageLocally = false;
+      const unlockAllPackageLocally = true;
       const preview = false;
       const getGuatemalaDate = () => {
         const parts = new Intl.DateTimeFormat('en-US', { timeZone: packageConfig.timezone, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
@@ -331,7 +331,7 @@
         action.addEventListener('click', () => { if (scene._removeGameMessage) scene._removeGameMessage(); opening.classList.remove('is-opened'); reveal.hidden = true; reveal.classList.remove('is-visible'); interactive.innerHTML = ''; openButton.hidden = false; openButton.disabled = false; });
         const buildExperience = (gift, host) => {
           if ([2, 16, 24].includes(gift.day)) return;
-          const embeddedDay = { 1: 5, 6: 6, 11: 11, 16: 16, 23: 23, 27: 27 }[gift.day];
+          const embeddedDay = { 1: 5, 6: 6, 9: 11, 16: 16, 23: 23, 27: 27 }[gift.day];
           if (embeddedDay) {
             interactive.innerHTML = '<div class="days31-game-frame"><iframe title="' + gift.title + '" src="calendar-games/index.html?day=' + embeddedDay + '&v=twilight-images-2" loading="eager" allow="fullscreen" data-calendar-game-frame></iframe></div>';
             const frame = interactive.querySelector('[data-calendar-game-frame]');

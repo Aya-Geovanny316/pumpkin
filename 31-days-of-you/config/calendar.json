@@ -99,13 +99,13 @@
     {
       "day": 9,
       "date": "2026-12-09",
-      "title": "Cupones de amor",
-      "type": "ticket",
-      "description": "Vales editables y canjeables.",
-      "icon": "assets/icons/day-09.svg",
+      "title": "En busca de ti",
+      "type": "game",
+      "description": "Minijuego de plataformas con controles táctiles.",
+      "icon": "assets/icons/day-11.svg",
       "message": "",
       "media": [],
-      "collectible": "ticket"
+      "collectible": "game"
     },
     {
       "day": 10,
@@ -121,13 +121,13 @@
     {
       "day": 11,
       "date": "2026-12-11",
-      "title": "En busca de ti",
-      "type": "game",
-      "description": "Minijuego de plataformas con controles táctiles.",
-      "icon": "assets/icons/day-11.svg",
+      "title": "Cupones de amor",
+      "type": "ticket",
+      "description": "Vales editables y canjeables.",
+      "icon": "assets/icons/day-09.svg",
       "message": "",
       "media": [],
-      "collectible": "game"
+      "collectible": "ticket"
     },
     {
       "day": 12,
