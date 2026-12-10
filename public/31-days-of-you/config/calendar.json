@@ -17,9 +17,9 @@
     "6": "Crepusulona Challenge",
     "7": "hoy es 7 asi que tu regalo soy yo",
     "8": "Nuestra luna",
-    "9": "Cupones de amor",
+    "9": "Ratita aventurera",
     "10": "Bola de nieve",
-    "11": "Ratita aventurera",
+    "11": "Cupones de amor",
     "12": "The Divine Feminine",
     "13": "Cartas para ti",
     "14": "Nuestras estrellas",
@@ -127,20 +127,20 @@
     {
       "day": 9,
       "date": "2026-12-09",
-      "title": "Cupones de amor",
-      "type": "ticket",
-      "description": "Vales editables y canjeables.",
-      "icon": "assets/icons/day-09.svg",
+      "title": "En busca de ti",
+      "type": "game",
+      "description": "Minijuego de plataformas con controles táctiles.",
+      "icon": "assets/icons/day-11.svg",
       "message": "",
       "media": [],
-      "collectible": "ticket"
+      "collectible": "game"
     },
     {
       "day": 10,
       "date": "2026-12-10",
-      "title": "Nuestro mundo en una esfera",
+      "title": "Dos preciosos copitos de nieve",
       "type": "globe",
-      "description": "Bola de nieve interactiva con fotografía.",
+      "description": "",
       "icon": "assets/icons/day-10.svg",
       "message": "",
       "media": [],
@@ -149,13 +149,13 @@
     {
       "day": 11,
       "date": "2026-12-11",
-      "title": "En busca de ti",
-      "type": "game",
-      "description": "Minijuego de plataformas con controles táctiles.",
-      "icon": "assets/icons/day-11.svg",
+      "title": "Cupones de amor",
+      "type": "ticket",
+      "description": "Vales editables y canjeables.",
+      "icon": "assets/icons/day-09.svg",
       "message": "",
       "media": [],
-      "collectible": "game"
+      "collectible": "ticket"
     },
     {
       "day": 12,

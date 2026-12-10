@@ -282,7 +282,7 @@
   // 31 Days of You package: keeps the existing calendar shell and adds configured scenes on demand.
   const init31DaysCalendar = async () => {
     try {
-      const response = await fetch('31-days-of-you/config/calendar.json?v=20261130-day-swap-1', { cache: 'no-store' });
+      const response = await fetch('31-days-of-you/config/calendar.json?v=door-labels-4', { cache: 'no-store' });
       if (!response.ok) return;
       const packageConfig = await response.json();
       const packageRoot = '31-days-of-you/';
@@ -295,7 +295,7 @@
       const storedOpened = storage(openedKey);
       const opened = storedOpened === null ? [0, 1, 2] : [...new Set((storedOpened || []).map(Number).filter(Number.isFinite))];
       if (storedOpened === null) save(openedKey, opened);
-      const unlockAllPackageLocally = true;
+      const unlockAllPackageLocally = false;
       const preview = false;
       const getGuatemalaDate = () => {
         const parts = new Intl.DateTimeFormat('en-US', { timeZone: packageConfig.timezone, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
@@ -304,6 +304,7 @@
       const nowDate = getGuatemalaDate();
       const unlockThroughPackageDay = nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1) ? 25 : nowDate.year === packageConfig.year && nowDate.month === 12 ? Math.min(nowDate.day, 25) : 0;
       const canOpen = item => unlockAllPackageLocally || item.day <= unlockThroughPackageDay || preview || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
+      const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Cupones de amor' }[item.day] || packageConfig.labels?.[item.day] || item.title);
       const playPackageSound = name => { const audio = new Audio(packageRoot + 'assets/audio/' + name + '.wav'); audio.volume = .32; void audio.play().catch(() => undefined); };
       const modal = document.createElement('dialog');
       modal.className = 'gift-modal days31-modal';
@@ -376,6 +377,22 @@
             ['play', 'playing', 'pause', 'ended', 'emptied'].forEach(eventName => audio.addEventListener(eventName, syncCassette));
             return;
           }
+          if (gift.day === 10) {
+            interactive.innerHTML = '<div class="days31-snowglobe-wrap"><div class="days31-snowglobe" role="button" tabindex="0" aria-label="Agitar la esfera de nieve" aria-pressed="false"><video class="days31-snowglobe__video" controls preload="metadata" playsinline src="media/videos/Recuerdos_cronologico.mp4">Tu navegador no puede reproducir este video.</video><span class="days31-snowglobe__snow days31-snowglobe__snow--near" aria-hidden="true"></span><span class="days31-snowglobe__snow days31-snowglobe__snow--far" aria-hidden="true"></span><span class="days31-snowglobe__shine" aria-hidden="true"></span></div><div class="days31-snowglobe__base" aria-hidden="true"><span></span></div><p class="days31-snowglobe__hint">Toca la esfera para hacer nevar</p></div>';
+            const oldVideo = interactive.querySelector('video');
+            oldVideo.outerHTML = '<img class="days31-snowglobe__image" src="media/images/bola-de-nieve.jpg" alt="Dos perritos juntos, la imagen del recuerdo dentro de la bola de nieve">';
+            const globe = interactive.querySelector('.days31-snowglobe');
+            const shakeSnow = () => {
+              globe.classList.remove('is-shaking');
+              void globe.offsetWidth;
+              globe.classList.add('is-shaking');
+              globe.setAttribute('aria-pressed', 'true');
+              window.setTimeout(() => globe.setAttribute('aria-pressed', 'false'), 1400);
+            };
+            globe.addEventListener('click', shakeSnow);
+            globe.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); shakeSnow(); } });
+            return;
+          }
           const defaults = {
             envelope: '<div class="days31-letter days31-envelope" data-letter><span class="days31-seal">♥</span><p class="days31-typing">Para ti, con todo mi amor. Gracias por hacer diciembre más bonito. ♡</p></div>',
             letters: '<div class="days31-letter"><p>Ábreme cuando necesites recordar que siempre hay un lugar para ti.</p></div>',
@@ -410,7 +427,7 @@
           if (!button.querySelector('.days31-door-label')) {
             const label = document.createElement('span');
             label.className = 'days31-door-label';
-            label.textContent = [2, 3].includes(item.day) ? 'Audio de amor' : packageConfig.labels?.[item.day] || item.title;
+            label.textContent = displayLabel(item);
             button.append(label);
           }
         }
@@ -458,7 +475,7 @@
       const hintIcons = { envelope: '✉', rats: '♡', photo: '▧', vinyl: '◌', puzzle: '▦', apple: '🍎', devil: '♢', moon: '☾', ticket: '🎟', globe: '◎', game: '♧', mirror: '◈', letters: '✍', star: '★', frame: '▣', pet: '🐀', book: '▤', voice: '📼', map: '⌖', cinema: '▹', butterfly: '♧', house: '⌂', chest: '▣', tree: '♠', gift: '♢' };
       packageConfig.days.forEach(item => {
         const button = document.createElement('button');
-        const unlocked = canOpen(item); const isOpened = opened.includes(item.day); button.type = 'button'; button.dataset.day = item.day; button.className = 'advent__day days31-door' + (isOpened ? ' is-opened' : ''); button.disabled = !unlocked; button.innerHTML = '<span class="advent__door-number">' + String(item.day).padStart(2, '0') + '</span><span class="advent__door-mark">' + (hintIcons[item.type] || '✦') + '</span><small>' + (unlocked ? 'Abrir' : 'Bloqueado') + '</small>' + (isOpened ? '<span class="days31-door-label">' + (packageConfig.labels?.[item.day] || item.title) + '</span>' : ''); button.title = isOpened ? item.title : unlocked ? 'Abrir el regalo del día ' + item.day : 'Se desbloquea el ' + item.date; button.addEventListener('click', () => openScene(item)); grid.append(button);
+        const unlocked = canOpen(item); const isOpened = opened.includes(item.day); button.type = 'button'; button.dataset.day = item.day; button.className = 'advent__day days31-door' + (isOpened ? ' is-opened' : ''); button.disabled = !unlocked; button.innerHTML = '<span class="advent__door-number">' + String(item.day).padStart(2, '0') + '</span><span class="advent__door-mark">' + (hintIcons[item.type] || '✦') + '</span><small>' + (unlocked ? 'Abrir' : 'Bloqueado') + '</small>' + (isOpened ? '<span class="days31-door-label">' + displayLabel(item) + '</span>' : ''); button.title = isOpened ? item.title : unlocked ? 'Abrir el regalo del día ' + item.day : 'Se desbloquea el ' + item.date; button.addEventListener('click', () => openScene(item)); grid.append(button);
       });
       grid.querySelectorAll('.days31-door:not(.is-opened) .days31-door-label').forEach(label => label.remove());
       modal.querySelector('.days31-modal__close').addEventListener('click', () => modal.close());
