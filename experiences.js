@@ -282,7 +282,7 @@
   // 31 Days of You package: keeps the existing calendar shell and adds configured scenes on demand.
   const init31DaysCalendar = async () => {
     try {
-      const response = await fetch('31-days-of-you/config/calendar.json?v=door-labels-4', { cache: 'no-store' });
+      const response = await fetch('31-days-of-you/config/calendar.json?v=day11-coupon-5', { cache: 'no-store' });
       if (!response.ok) return;
       const packageConfig = await response.json();
       const packageRoot = '31-days-of-you/';
@@ -303,8 +303,9 @@
       };
       const nowDate = getGuatemalaDate();
       const unlockThroughPackageDay = nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1) ? 25 : nowDate.year === packageConfig.year && nowDate.month === 12 ? Math.min(nowDate.day, 25) : 0;
-      const canOpen = item => unlockAllPackageLocally || item.day <= unlockThroughPackageDay || preview || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
-      const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Cupones de amor' }[item.day] || packageConfig.labels?.[item.day] || item.title);
+      const previewUnlockedDays = new Set();
+      const canOpen = item => unlockAllPackageLocally || previewUnlockedDays.has(item.day) || item.day <= unlockThroughPackageDay || preview || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
+      const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Vale por una comida en Aniki' }[item.day] || packageConfig.labels?.[item.day] || item.title);
       const playPackageSound = name => { const audio = new Audio(packageRoot + 'assets/audio/' + name + '.wav'); audio.volume = .32; void audio.play().catch(() => undefined); };
       const modal = document.createElement('dialog');
       modal.className = 'gift-modal days31-modal';
@@ -312,7 +313,7 @@
       document.body.append(modal);
       const sceneHost = modal.querySelector('[data-days31-scene]');
       const sceneMarkup = item => {
-        const specialCoupon = { 2: 'media/coupons/01_vale_skin_lol.png', 16: 'media/coupons/02_vale_date.png', 24: 'media/coupons/03_vale_100_dolares.png' }[item.day]; const icon = specialCoupon || packageRoot + item.icon;
+        const specialCoupon = { 2: 'media/coupons/01_vale_skin_lol.png', 11: 'media/coupons/04_vale_comida_aniki.png', 16: 'media/coupons/02_vale_date.png', 24: 'media/coupons/03_vale_100_dolares.png' }[item.day]; const icon = specialCoupon || packageRoot + item.icon;
         const background = item.type === 'cinema' ? ' style="--scene-bg:url(' + packageRoot + 'assets/backgrounds/forks.svg)"' : item.type === 'moon' || item.type === 'star' ? ' style="--scene-bg:url(' + packageRoot + 'assets/backgrounds/celestial.svg)"' : ' style="--scene-bg:url(' + packageRoot + 'assets/backgrounds/winter.svg)"';
         return '<article class="days31-scene days31-scene--' + item.type + '"' + background + '><div class="days31-opening" data-gift-opening><div class="days31-opening__light"></div><div class="days31-opening__content" data-gift-content><img src="' + icon + '" alt="" class="days31-scene__icon' + (specialCoupon ? ' days31-coupon-art days31-coupon-art--' + item.day : '') + '"></div><div class="days31-opening__box"><span class="days31-opening__lid"></span><span class="days31-opening__ribbon"></span><span class="days31-opening__front"></span></div><div class="days31-opening__particles" aria-hidden="true">✦　♡　✦　♡　✦</div><button class="experience-btn days31-scene__open" type="button">Abrir el regalo</button></div><div class="days31-scene__copy" data-gift-reveal hidden><span class="days31-kicker">Día ' + String(item.day).padStart(2, '0') + ' · ' + item.date + '</span><h3>' + item.title + '</h3><p>' + item.description + '</p><div class="days31-scene__interactive" data-scene-interactive></div><button class="experience-btn days31-scene__action" type="button">Repetir experiencia</button></div></article>';
       };
@@ -331,7 +332,7 @@
         openButton.addEventListener('click', revealExperience);
         action.addEventListener('click', () => { if (scene._removeGameMessage) scene._removeGameMessage(); opening.classList.remove('is-opened'); reveal.hidden = true; reveal.classList.remove('is-visible'); interactive.innerHTML = ''; openButton.hidden = false; openButton.disabled = false; });
         const buildExperience = (gift, host) => {
-          if ([2, 16, 24].includes(gift.day)) return;
+          if ([2, 11, 16, 24].includes(gift.day)) return;
           const embeddedDay = { 1: 5, 6: 6, 9: 11, 16: 16, 23: 23, 27: 27 }[gift.day];
           if (embeddedDay) {
             interactive.innerHTML = '<div class="days31-game-frame"><iframe title="' + gift.title + '" src="calendar-games/index.html?day=' + embeddedDay + '&v=twilight-images-2" loading="eager" allow="fullscreen" data-calendar-game-frame></iframe></div>';
