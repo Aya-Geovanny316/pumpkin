@@ -282,7 +282,7 @@
   // 31 Days of You package: keeps the existing calendar shell and adds configured scenes on demand.
   const init31DaysCalendar = async () => {
     try {
-      const response = await fetch('31-days-of-you/config/calendar.json?v=day11-coupon-5', { cache: 'no-store' });
+      const response = await fetch('31-days-of-you/config/calendar.json?v=day12-letter-8', { cache: 'no-store' });
       if (!response.ok) return;
       const packageConfig = await response.json();
       const packageRoot = '31-days-of-you/';
@@ -305,7 +305,7 @@
       const unlockThroughPackageDay = nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1) ? 25 : nowDate.year === packageConfig.year && nowDate.month === 12 ? Math.min(nowDate.day, 25) : 0;
       const previewUnlockedDays = new Set();
       const canOpen = item => unlockAllPackageLocally || previewUnlockedDays.has(item.day) || item.day <= unlockThroughPackageDay || preview || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
-      const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Vale por una comida en Aniki' }[item.day] || packageConfig.labels?.[item.day] || item.title);
+      const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Vale por una comida en Aniki', 12: 'Carta del recuerdo' }[item.day] || packageConfig.labels?.[item.day] || item.title);
       const playPackageSound = name => { const audio = new Audio(packageRoot + 'assets/audio/' + name + '.wav'); audio.volume = .32; void audio.play().catch(() => undefined); };
       const modal = document.createElement('dialog');
       modal.className = 'gift-modal days31-modal';
@@ -394,6 +394,10 @@
             globe.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); shakeSnow(); } });
             return;
           }
+          if (gift.day === 12) {
+            interactive.innerHTML = '<div class="days31-letter days31-letter--lights"><span class="days31-seal">♥</span><p>Mi lucesita,</p><p>Cada día que pasa desde que te conozco he pensado en ti, y cada día que pasa pienso aún más en ti.</p><p>Sé que todo parece complicado y difícil por ahora, pero sé que pronto voy a lograr todo lo que estoy intentando. Entonces podremos cumplir todo eso con lo que hemos soñado.</p><p>Y podrás volver a esta carta riéndote, porque no fue fácil, pero se logró. Porque todo el esfuerzo habrá valido la pena y tendremos muchos más días para construir nuestros sueños juntos.</p><p>Gracias por ser mi calma, mi ilusión y esa lucecita que hace que incluso los días difíciles tengan sentido.</p><p>Con todo mi amor,<br>yo ♡</p></div>';
+            return;
+          }
           const defaults = {
             envelope: '<div class="days31-letter days31-envelope" data-letter><span class="days31-seal">♥</span><p class="days31-typing">Para ti, con todo mi amor. Gracias por hacer diciembre más bonito. ♡</p></div>',
             letters: '<div class="days31-letter"><p>Ábreme cuando necesites recordar que siempre hay un lugar para ti.</p></div>',
@@ -433,7 +437,12 @@
           }
         }
         sceneHost.innerHTML = sceneMarkup(item);
-        addSceneInteraction(item, sceneHost.querySelector('.days31-scene'));
+        const scene = sceneHost.querySelector('.days31-scene');
+        if (item.day === 12) {
+          scene.querySelector('.days31-scene__open').textContent = 'Abrir la carta';
+          scene.querySelector('.days31-scene__action').textContent = 'Volver a leer la carta';
+        }
+        addSceneInteraction(item, scene);
         if ([2, 3].includes(item.day)) {
           sceneHost.querySelector('.days31-scene__copy > h3').textContent = 'Audio de amor';
           sceneHost.querySelector('.days31-scene__copy > p').textContent = 'Un audio de amor para escuchar cuando quieras sentirme cerca.';

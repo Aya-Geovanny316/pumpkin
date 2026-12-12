@@ -20,7 +20,7 @@
     "9": "Ratita aventurera",
     "10": "Bola de nieve",
     "11": "Vale por una comida en Aniki",
-    "12": "The Divine Feminine",
+    "12": "Carta del recuerdo",
     "13": "Cartas para ti",
     "14": "Nuestras estrellas",
     "15": "Nuestro museo",
@@ -160,13 +160,13 @@
     {
       "day": 12,
       "date": "2026-12-12",
-      "title": "The Divine Feminine",
-      "type": "mirror",
-      "description": "Espejo ASCII que se transforma en letra sincronizada, sin flores.",
-      "icon": "assets/icons/day-12.svg",
+      "title": "Carta del recuerdo",
+      "type": "envelope",
+      "description": "Una carta para recordarte cuánto pienso en ti.",
+      "icon": "assets/icons/day-13.svg",
       "message": "",
       "media": [],
-      "collectible": "mirror"
+      "collectible": "envelope"
     },
     {
       "day": 13,
