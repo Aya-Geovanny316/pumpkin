@@ -143,13 +143,13 @@
     {
       "day": 13,
       "date": "2026-12-13",
-      "title": "Ábreme cuando…",
-      "type": "letters",
-      "description": "Sobres con cartas para distintos momentos.",
-      "icon": "assets/icons/day-13.svg",
+      "title": "Vale para ver una película",
+      "type": "ticket",
+      "description": "Válido una vez para el cine o para ver una película que tú quieras, aunque no sea en el cine.",
+      "icon": "assets/icons/day-09.svg",
       "message": "",
       "media": [],
-      "collectible": "letters"
+      "collectible": "ticket"
     },
     {
       "day": 14,
