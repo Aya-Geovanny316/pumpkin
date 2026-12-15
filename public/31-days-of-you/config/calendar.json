@@ -23,7 +23,7 @@
     "12": "Carta del recuerdo",
     "13": "Vale para ver una película",
     "14": "Un octubre junto a ti",
-    "15": "Nuestro museo",
+    "15": "Tulipanes negros",
     "16": "Cupón de date",
     "17": "Nuestra historia",
     "18": "Mi voz",
@@ -193,13 +193,13 @@
     {
       "day": 15,
       "date": "2026-12-15",
-      "title": "El museo de nosotros",
-      "type": "frame",
-      "description": "Galería de recuerdos personales.",
+      "title": "Tulipanes negros",
+      "type": "cinema",
+      "description": "Por esto te regalo tulipanes, y también hay pruebas que sí te trataba como me decías.",
       "icon": "assets/icons/day-15.svg",
       "message": "",
-      "media": [],
-      "collectible": "frame"
+      "media": ["media/videos/video-romantico-dia15.mp4?v=final-2"],
+      "collectible": "cinema"
     },
     {
       "day": 16,

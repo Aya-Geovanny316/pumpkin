@@ -305,7 +305,7 @@
       const unlockThroughPackageDay = nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1) ? 25 : nowDate.year === packageConfig.year && nowDate.month === 12 ? Math.min(nowDate.day, 25) : 0;
       const previewUnlockedDays = new Set();
       const canOpen = item => unlockAllPackageLocally || previewUnlockedDays.has(item.day) || item.day <= unlockThroughPackageDay || preview || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
-      const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Vale por una comida en Aniki', 12: 'Carta del recuerdo', 13: 'Vale para ver una película', 14: 'Un octubre junto a ti' }[item.day] || packageConfig.labels?.[item.day] || item.title);
+      const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Vale por una comida en Aniki', 12: 'Carta del recuerdo', 13: 'Vale para ver una película', 14: 'Un octubre junto a ti', 15: 'Tulipanes negros' }[item.day] || packageConfig.labels?.[item.day] || item.title);
       const playPackageSound = name => { const audio = new Audio(packageRoot + 'assets/audio/' + name + '.wav'); audio.volume = .32; void audio.play().catch(() => undefined); };
       const modal = document.createElement('dialog');
       modal.className = 'gift-modal days31-modal';
@@ -393,6 +393,17 @@
             };
             globe.addEventListener('click', shakeSnow);
             globe.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); shakeSnow(); } });
+            return;
+          }
+          if (gift.day === 15) {
+            const videoSource = gift.media?.[0] || 'media/videos/video-romantico-dia15.mp4';
+            interactive.innerHTML = '<div class="days31-video-memory"><video controls autoplay playsinline preload="auto" src="' + videoSource + '">Tu navegador no puede reproducir este video.</video><button class="experience-btn days31-video-memory__fullscreen" type="button">Ver en pantalla completa</button></div>';
+            const video = interactive.querySelector('video');
+            const fullscreenButton = interactive.querySelector('.days31-video-memory__fullscreen');
+            const enterFullscreen = () => { const request = video.requestFullscreen || video.webkitRequestFullscreen; if (request) void request.call(video).catch(() => undefined); };
+            fullscreenButton.addEventListener('click', enterFullscreen);
+            void video.play().catch(() => undefined);
+            window.setTimeout(enterFullscreen, 40);
             return;
           }
           if (gift.day === 14) {
