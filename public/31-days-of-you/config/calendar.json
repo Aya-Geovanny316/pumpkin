@@ -24,9 +24,9 @@
     "13": "Vale para ver una película",
     "14": "Un octubre junto a ti",
     "15": "Tulipanes negros",
-    "16": "Cupón de date",
+    "16": "Coco y Nacho",
     "17": "Nuestra historia",
-    "18": "Mi voz",
+    "18": "Vale por date",
     "19": "Nuestros caminos",
     "20": "Cita en Forks",
     "21": "Mariposas de amor",
@@ -204,9 +204,9 @@
     {
       "day": 16,
       "date": "2026-12-16",
-      "title": "Nuestra ratita virtual",
+      "title": "Coco y Nacho",
       "type": "pet",
-      "description": "Mascota ratita con accesorios y acciones sin penalizaciones.",
+      "description": "Hoy desbloqueas la Navidad para Coco y Nacho. Revisa cómo están c:",
       "icon": "assets/icons/day-16.svg",
       "message": "",
       "media": [],
@@ -226,13 +226,13 @@
     {
       "day": 18,
       "date": "2026-12-18",
-      "title": "Escúchame cuando me extrañes",
-      "type": "voice",
-      "description": "Reproductor de voz con onda animada.",
-      "icon": "assets/icons/day-18.svg",
+      "title": "Vale por date",
+      "type": "ticket",
+      "description": "Vale por una cita sorpresa ♡",
+      "icon": "assets/icons/day-09.svg",
       "message": "",
       "media": [],
-      "collectible": "voice"
+      "collectible": "ticket"
     },
     {
       "day": 19,

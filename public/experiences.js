@@ -100,6 +100,25 @@
 
   const world = experienceRoot.querySelector('.world');
   const worldMessage = world.querySelector('.world__message');
+  const seasonalWorldKey = 'mi-calabacita-coco-nacho-navidad-v2';
+  const getGuatemalaMonth = () => Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guatemala', month: 'numeric' }).format(new Date()));
+  const applySeasonalWorld = () => {
+    const isChristmas = getGuatemalaMonth() === 12 && storage(seasonalWorldKey) === true;
+    world.classList.toggle('is-christmas', isChristmas);
+    world.style.backgroundImage = isChristmas ? "url('31-days-of-you/assets/backgrounds/winter.svg')" : '';
+    world.style.backgroundSize = isChristmas ? 'cover' : '';
+    world.style.backgroundPosition = isChristmas ? 'center' : '';
+    world.style.backgroundRepeat = isChristmas ? 'no-repeat' : '';
+    const cocoImage = world.querySelector('[data-character="coco"] .world-character__art');
+    const nachoImage = world.querySelector('[data-character="nacho"] .world-character__art');
+    if (cocoImage) cocoImage.src = isChristmas ? 'media/images/coco-navidad.png' : CONFIG.characters.coco.image;
+    if (nachoImage) nachoImage.src = isChristmas ? 'media/images/nacho-navidad.png' : CONFIG.characters.nacho.image;
+  };
+  const activateSeasonalWorld = () => {
+    save(seasonalWorldKey, true);
+    applySeasonalWorld();
+    world.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
   const birthdayCountdown = (month, day) => {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guatemala', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
     const current = new Date(Number(parts.find(part => part.type === 'year').value), Number(parts.find(part => part.type === 'month').value) - 1, Number(parts.find(part => part.type === 'day').value));
@@ -126,6 +145,7 @@
 
   const storage = key => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
+  applySeasonalWorld();
   const adventTab = experienceRoot.querySelector('[data-experience-tab="advent"]');
   const adventPanel = experienceRoot.querySelector('[data-experience-panel="advent"]');
   const adventGrid = experienceRoot.querySelector('[data-advent]');
@@ -282,7 +302,7 @@
   // 31 Days of You package: keeps the existing calendar shell and adds configured scenes on demand.
   const init31DaysCalendar = async () => {
     try {
-      const response = await fetch('31-days-of-you/config/calendar.json?v=day13-coupon-9', { cache: 'no-store' });
+      const response = await fetch('31-days-of-you/config/calendar.json?v=day18-date-move-1', { cache: 'no-store' });
       if (!response.ok) return;
       const packageConfig = await response.json();
       const packageRoot = '31-days-of-you/';
@@ -291,12 +311,29 @@
       const packageGrid = adventPanel;
       const grid = adventGrid;
       grid.innerHTML = '';
-      const openedKey = 'mi-calabacita-31-days-opened-v6';
-      const storedOpened = storage(openedKey);
-      const opened = storedOpened === null ? [0, 1, 2] : [...new Set((storedOpened || []).map(Number).filter(Number.isFinite))];
-      if (storedOpened === null) save(openedKey, opened);
-      const unlockAllPackageLocally = false;
+       const openedKey = 'mi-calabacita-31-days-opened-v10';
+       const legacyOpened = storage('mi-calabacita-31-days-opened-v9') || storage('mi-calabacita-31-days-opened-v8') || storage('mi-calabacita-31-days-opened-v7');
+       const hasLegacyState = storage(openedKey) === null && Array.isArray(legacyOpened);
+       const storedOpened = storage(openedKey) ?? (hasLegacyState ? legacyOpened.filter(day => Number(day) !== 16) : null);
+       const opened = storedOpened === null ? [0, 1, 2] : [...new Set((storedOpened || []).map(Number).filter(Number.isFinite))];
+       if (hasLegacyState) save(seasonalWorldKey, false);
+       if (!opened.includes(16) && storage(seasonalWorldKey) === true) {
+         save(seasonalWorldKey, false);
+         applySeasonalWorld();
+       }
+       if (storedOpened === null) save(openedKey, opened);
+       const previewMode = new URLSearchParams(window.location.search).get('preview');
+       const previewAll = previewMode === 'all';
+       if (previewAll) {
+         const day16Index = opened.indexOf(16);
+         if (day16Index !== -1) opened.splice(day16Index, 1);
+         save(openedKey, opened);
+         save(seasonalWorldKey, false);
+         applySeasonalWorld();
+       }
+       const unlockAllPackageLocally = false;
       const preview = false;
+       const previewDay16 = previewMode === 'day16';
       const getGuatemalaDate = () => {
         const parts = new Intl.DateTimeFormat('en-US', { timeZone: packageConfig.timezone, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
         return { year: Number(parts.find(part => part.type === 'year').value), month: Number(parts.find(part => part.type === 'month').value), day: Number(parts.find(part => part.type === 'day').value) };
@@ -304,7 +341,7 @@
       const nowDate = getGuatemalaDate();
       const unlockThroughPackageDay = nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1) ? 25 : nowDate.year === packageConfig.year && nowDate.month === 12 ? Math.min(nowDate.day, 25) : 0;
       const previewUnlockedDays = new Set();
-      const canOpen = item => unlockAllPackageLocally || previewUnlockedDays.has(item.day) || item.day <= unlockThroughPackageDay || preview || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
+       const canOpen = item => unlockAllPackageLocally || previewUnlockedDays.has(item.day) || item.day <= unlockThroughPackageDay || preview || previewAll || (previewDay16 && item.day === 16) || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
       const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Vale por una comida en Aniki', 12: 'Carta del recuerdo', 13: 'Vale para ver una película', 14: 'Un octubre junto a ti', 15: 'Tulipanes negros' }[item.day] || packageConfig.labels?.[item.day] || item.title);
       const playPackageSound = name => { const audio = new Audio(packageRoot + 'assets/audio/' + name + '.wav'); audio.volume = .32; void audio.play().catch(() => undefined); };
       const modal = document.createElement('dialog');
@@ -313,7 +350,7 @@
       document.body.append(modal);
       const sceneHost = modal.querySelector('[data-days31-scene]');
       const sceneMarkup = item => {
-      const specialCoupon = { 2: 'media/coupons/01_vale_skin_lol.png', 11: 'media/coupons/04_vale_comida_aniki.png', 13: 'media/coupons/05_vale_pelicula.png?v=day13-snoopy-3', 16: 'media/coupons/02_vale_date.png', 24: 'media/coupons/03_vale_100_dolares.png' }[item.day];
+       const specialCoupon = { 2: 'media/coupons/01_vale_skin_lol.png', 11: 'media/coupons/04_vale_comida_aniki.png', 13: 'media/coupons/05_vale_pelicula.png?v=day13-snoopy-3', 18: 'media/coupons/02_vale_date.png', 24: 'media/coupons/03_vale_100_dolares.png' }[item.day];
         const specialArt = { 14: 'media/images/calabaza-octubre.jpg?v=day14-pumpkin-1' }[item.day]; const icon = specialCoupon || specialArt || packageRoot + item.icon;
         const background = item.type === 'cinema' ? ' style="--scene-bg:url(' + packageRoot + 'assets/backgrounds/forks.svg)"' : item.type === 'moon' || item.type === 'star' ? ' style="--scene-bg:url(' + packageRoot + 'assets/backgrounds/celestial.svg)"' : ' style="--scene-bg:url(' + packageRoot + 'assets/backgrounds/winter.svg)"';
         return '<article class="days31-scene days31-scene--' + item.type + '"' + background + '><div class="days31-opening" data-gift-opening><div class="days31-opening__light"></div><div class="days31-opening__content" data-gift-content><img src="' + icon + '" alt="" class="days31-scene__icon' + ((specialCoupon || specialArt) ? ' days31-coupon-art days31-coupon-art--' + item.day : '') + '"></div><div class="days31-opening__box"><span class="days31-opening__lid"></span><span class="days31-opening__ribbon"></span><span class="days31-opening__front"></span></div><div class="days31-opening__particles" aria-hidden="true">✦　♡　✦　♡　✦</div><button class="experience-btn days31-scene__open" type="button">Abrir el regalo</button></div><div class="days31-scene__copy" data-gift-reveal hidden><span class="days31-kicker">Día ' + String(item.day).padStart(2, '0') + ' · ' + item.date + '</span><h3>' + item.title + '</h3><p>' + item.description + '</p><div class="days31-scene__interactive" data-scene-interactive></div><button class="experience-btn days31-scene__action" type="button">Repetir experiencia</button></div></article>';
@@ -322,13 +359,25 @@
         const interactive = scene.querySelector('[data-scene-interactive]');
         const opening = scene.querySelector('[data-gift-opening]');
         const reveal = scene.querySelector('[data-gift-reveal]');
-        const action = scene.querySelector('.days31-scene__action');
-        const openButton = scene.querySelector('.days31-scene__open');
+         const action = scene.querySelector('.days31-scene__action');
+         const openButton = scene.querySelector('.days31-scene__open');
+         const visitWorld = scene.querySelector('[data-visit-world]');
+         if (visitWorld) visitWorld.addEventListener('click', () => {
+           modal.close();
+           const worldTab = experienceRoot.querySelector('[data-experience-tab="world"]');
+           if (worldTab) worldTab.click();
+           window.setTimeout(() => world.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+         });
         const revealExperience = () => {
           openButton.hidden = true;
           opening.classList.add('is-opened');
           playPackageSound('open');
-          window.setTimeout(() => { reveal.hidden = false; reveal.classList.add('is-visible'); buildExperience(item, scene); }, 900);
+           window.setTimeout(() => {
+             reveal.hidden = false;
+             reveal.classList.add('is-visible');
+             buildExperience(item, scene);
+             if (item.day === 16) activateSeasonalWorld();
+           }, 900);
         };
         openButton.addEventListener('click', revealExperience);
         action.addEventListener('click', () => { if (scene._removeGameMessage) scene._removeGameMessage(); opening.classList.remove('is-opened'); reveal.hidden = true; reveal.classList.remove('is-visible'); interactive.innerHTML = ''; openButton.hidden = false; openButton.disabled = false; });
@@ -458,8 +507,16 @@
             button.append(label);
           }
         }
-        sceneHost.innerHTML = sceneMarkup(item);
-        const scene = sceneHost.querySelector('.days31-scene');
+         sceneHost.innerHTML = sceneMarkup(item);
+         const scene = sceneHost.querySelector('.days31-scene');
+         if (item.day === 16) {
+           const visitWorld = document.createElement('button');
+           visitWorld.type = 'button';
+           visitWorld.className = 'experience-btn days31-visit-world';
+           visitWorld.dataset.visitWorld = 'true';
+           visitWorld.textContent = 'Visítalos';
+           scene.querySelector('.days31-scene__action')?.before(visitWorld);
+         }
         if (item.day === 12) {
           scene.querySelector('.days31-scene__open').textContent = 'Abrir la carta';
           scene.querySelector('.days31-scene__action').textContent = 'Volver a leer la carta';
