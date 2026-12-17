@@ -187,10 +187,10 @@
     {
       "day": 17,
       "date": "2026-12-17",
-      "title": "Érase una vez nosotros",
+      "title": "Date a la distancia",
       "type": "book",
-      "description": "Libro digital con páginas animadas.",
-      "icon": "assets/icons/day-17.svg",
+      "description": "Hoy tenemos una cita y yo invito la cena. Dime qué quieres comer mientras vemos algo.",
+      "icon": "../media/images/snoopy-date.jpg",
       "message": "",
       "media": [],
       "collectible": "book"

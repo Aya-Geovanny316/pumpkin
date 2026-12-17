@@ -302,7 +302,7 @@
   // 31 Days of You package: keeps the existing calendar shell and adds configured scenes on demand.
   const init31DaysCalendar = async () => {
     try {
-      const response = await fetch('31-days-of-you/config/calendar.json?v=day18-date-move-1', { cache: 'no-store' });
+      const response = await fetch('31-days-of-you/config/calendar.json?v=day17-title-2', { cache: 'no-store' });
       if (!response.ok) return;
       const packageConfig = await response.json();
       const packageRoot = '31-days-of-you/';
@@ -332,6 +332,7 @@
          applySeasonalWorld();
        }
        const unlockAllPackageLocally = false;
+       const unlockDay17Locally = false;
       const preview = false;
        const previewDay16 = previewMode === 'day16';
       const getGuatemalaDate = () => {
@@ -341,7 +342,7 @@
       const nowDate = getGuatemalaDate();
       const unlockThroughPackageDay = nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1) ? 25 : nowDate.year === packageConfig.year && nowDate.month === 12 ? Math.min(nowDate.day, 25) : 0;
       const previewUnlockedDays = new Set();
-       const canOpen = item => unlockAllPackageLocally || previewUnlockedDays.has(item.day) || item.day <= unlockThroughPackageDay || preview || previewAll || (previewDay16 && item.day === 16) || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
+       const canOpen = item => unlockAllPackageLocally || unlockDay17Locally && item.day === 17 || previewUnlockedDays.has(item.day) || item.day <= unlockThroughPackageDay || preview || previewAll || (previewDay16 && item.day === 16) || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
       const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Vale por una comida en Aniki', 12: 'Carta del recuerdo', 13: 'Vale para ver una película', 14: 'Un octubre junto a ti', 15: 'Tulipanes negros' }[item.day] || packageConfig.labels?.[item.day] || item.title);
       const playPackageSound = name => { const audio = new Audio(packageRoot + 'assets/audio/' + name + '.wav'); audio.volume = .32; void audio.play().catch(() => undefined); };
       const modal = document.createElement('dialog');
