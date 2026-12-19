@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-19T00:35:05.004Z",
+        "reason": "Agent: Arial is intentionally scoped to the tiny Bola 8 message overlay for mobile legibility and contrast."
+      }
+    ]
+  }
+}

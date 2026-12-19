@@ -333,6 +333,7 @@
        }
        const unlockAllPackageLocally = false;
        const unlockDay17Locally = false;
+       const unlockDay19Locally = false;
       const preview = false;
        const previewDay16 = previewMode === 'day16';
       const getGuatemalaDate = () => {
@@ -342,7 +343,7 @@
       const nowDate = getGuatemalaDate();
       const unlockThroughPackageDay = nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1) ? 25 : nowDate.year === packageConfig.year && nowDate.month === 12 ? Math.min(nowDate.day, 25) : 0;
       const previewUnlockedDays = new Set();
-       const canOpen = item => unlockAllPackageLocally || unlockDay17Locally && item.day === 17 || previewUnlockedDays.has(item.day) || item.day <= unlockThroughPackageDay || preview || previewAll || (previewDay16 && item.day === 16) || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
+       const canOpen = item => unlockAllPackageLocally || unlockDay17Locally && item.day === 17 || unlockDay19Locally && item.day === 19 || previewUnlockedDays.has(item.day) || item.day <= unlockThroughPackageDay || preview || previewAll || (previewDay16 && item.day === 16) || (nowDate.year === packageConfig.year && nowDate.month === 12 && nowDate.day >= item.day) || nowDate.year > packageConfig.year || (nowDate.year === packageConfig.year + 1 && nowDate.month === 1);
       const displayLabel = item => ({ 2: 'Audio de amor', 3: 'Audio de amor', 9: 'Ratita aventurera', 11: 'Vale por una comida en Aniki', 12: 'Carta del recuerdo', 13: 'Vale para ver una película', 14: 'Un octubre junto a ti', 15: 'Tulipanes negros' }[item.day] || packageConfig.labels?.[item.day] || item.title);
       const playPackageSound = name => { const audio = new Audio(packageRoot + 'assets/audio/' + name + '.wav'); audio.volume = .32; void audio.play().catch(() => undefined); };
       const modal = document.createElement('dialog');
@@ -398,6 +399,23 @@
             };
             window.addEventListener('message', onGameMessage);
             scene._removeGameMessage = () => window.removeEventListener('message', onGameMessage);
+            return;
+          }
+          if (gift.day === 19) {
+            const phrases = ['Te amo mi lucecita', 'Hoy estas hermosa mi calabacita', 'Mi lugar favorito es contigo', 'Te elegiría en todas mis vidas', 'Qué suerte coincidir contigo', 'Eres mi casualidad favorita', 'La distancia no cambia lo que siento', 'Me encantas hasta cuando te enojas', 'Todavía nos quedan muchos diciembres', 'Mi futuro favorito es a tu lado', 'Volvería a enamorarme de ti', 'Eres mi tulipán negro', 'Siempre tú, mi calabacita', 'Qué bonito es amarte'];
+            const idleArt = packageRoot + 'assets/bola-del-amor/bola8_idle.png';
+            const revealArt = packageRoot + 'assets/bola-del-amor/bola8_reveal.png';
+            interactive.innerHTML = '<div class="days31-love-ball"><p class="days31-love-ball__prompt">Tócala para descubrir un mensaje ♡</p><button class="days31-love-ball__button" type="button" data-love-ball aria-label="Agitar la bola del amor"><img class="days31-love-ball__art" data-love-ball-art src="' + idleArt + '" alt="Bola 8 del amor"><span class="days31-love-ball__message" data-love-ball-message aria-live="polite"></span></button><p class="days31-love-ball__hint">Cada toque, un poquito de amor.</p></div>';
+            const ball = interactive.querySelector('[data-love-ball]');
+            const art = interactive.querySelector('[data-love-ball-art]');
+            const message = interactive.querySelector('[data-love-ball-message]');
+            const stage = document.createElement('span'); stage.className = 'days31-love-ball__stage'; ball.insertBefore(stage, art); stage.append(art, message);
+            stage.style.position = 'relative'; stage.style.display = 'block';
+            message.style.position = 'absolute'; message.style.left = '35%'; message.style.top = '39%'; message.style.width = '30%'; message.style.height = '27%'; message.style.display = 'flex'; message.style.alignItems = 'center'; message.style.justifyContent = 'center'; message.style.color = '#fff'; message.style.fontFamily = 'Arial, Helvetica, sans-serif'; message.style.fontWeight = '700'; message.style.textAlign = 'center'; message.style.textShadow = '0 1px 3px #08020f';
+            const preload = new Image(); preload.src = revealArt;
+            let pool = [...phrases]; let lastPhrase = null; let busy = false;
+            const choosePhrase = () => { if (!pool.length) pool = [...phrases]; let choices = pool.filter(phrase => phrase !== lastPhrase); if (!choices.length) choices = pool; const phrase = choices[Math.floor(Math.random() * choices.length)]; pool = pool.filter(item => item !== phrase); lastPhrase = phrase; return phrase; };
+            ball.addEventListener('click', () => { if (busy) return; busy = true; message.classList.remove('is-visible'); art.src = idleArt; stage.classList.remove('is-shaking'); void stage.offsetWidth; stage.classList.add('is-shaking'); const shake = stage.animate([{ transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' }, { transform: 'translate3d(-12px,0,0) rotate(-9deg) scale(1.02)' }, { transform: 'translate3d(12px,0,0) rotate(9deg) scale(1.025)' }, { transform: 'translate3d(-9px,0,0) rotate(-7deg) scale(1.02)' }, { transform: 'translate3d(8px,0,0) rotate(6deg) scale(1.015)' }, { transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' }], { duration: 1000, easing: 'cubic-bezier(.22,1,.36,1)' }); window.setTimeout(() => { shake.cancel(); art.src = revealArt; message.textContent = choosePhrase(); message.classList.add('is-visible'); stage.classList.remove('is-shaking'); message.animate([{ opacity: 0, transform: 'translateY(5px) scale(.86)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 360, easing: 'ease-out', fill: 'both' }); busy = false; }, 1000); });
             return;
           }
           const rats = gift.type === 'rats' ? '<img class="days31-scene__rats" src="' + packageRoot + 'assets/characters/rats.svg" alt="Dos ratitas románticas con bufandas">' : '';
@@ -483,6 +501,7 @@
             voice: '<div class="days31-vinyl-demo">◉ <button class="experience-btn" data-play>Escuchar mensaje</button></div>'
           };
           interactive.innerHTML = defaults[gift.type] || '<div class="days31-demo-card"><strong>Tu sorpresa está lista.</strong><p>Esta experiencia utiliza la ilustración, el sonido y la ambientación del día.</p><button class="experience-btn" data-sparkle>Descubrir</button></div>';
+          if (!defaults[gift.type]) interactive.replaceChildren();
           const ratArt = interactive.querySelector('.days31-scene__rats');
           if (ratArt) ratArt.addEventListener('click', () => { ratArt.classList.toggle('is-embracing'); playPackageSound('sparkle'); interactive.insertAdjacentHTML('beforeend', '<span class="days31-heart-pop">♡</span>'); });
           const puzzle = interactive.querySelector('[data-puzzle]');

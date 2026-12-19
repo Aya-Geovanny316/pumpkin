@@ -27,7 +27,7 @@
     "16": "Coco y Nacho",
     "17": "Date a la distancia",
     "18": "Vale por date",
-    "19": "Nuestros caminos",
+    "19": "Bola del amor",
     "20": "Cita en Forks",
     "21": "Mariposas de amor",
     "22": "Nuestro futuro hogar",
@@ -237,10 +237,10 @@
     {
       "day": 19,
       "date": "2026-12-19",
-      "title": "Todos los caminos me llevan a ti",
+      "title": "Bola del amor",
       "type": "map",
-      "description": "Mapa de recuerdos con ubicaciones configurables.",
-      "icon": "assets/icons/day-19.svg",
+      "description": "Toca la bola 8 para agitarla y descubrir frases románticas.",
+      "icon": "assets/bola-del-amor/bola8_idle.png",
       "message": "",
       "media": [],
       "collectible": "map"
