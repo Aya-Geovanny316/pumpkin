@@ -259,13 +259,13 @@
     {
       "day": 21,
       "date": "2026-12-21",
-      "title": "Mariposas en el estómago",
-      "type": "butterfly",
-      "description": "Mariposas interactivas que revelan mensajes.",
-      "icon": "assets/icons/day-21.svg",
+      "title": "Feliz Navidad",
+      "type": "photo",
+      "description": "Feliz Navidad ♡",
+      "icon": "assets/images/day-21-christmas.png",
       "message": "",
       "media": [],
-      "collectible": "butterfly"
+      "collectible": "photo"
     },
     {
       "day": 22,
