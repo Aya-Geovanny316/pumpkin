@@ -8,6 +8,15 @@
         "value": "arial",
         "createdAt": "2026-12-19T00:35:05.004Z",
         "reason": "Agent: Arial is intentionally scoped to the tiny Bola 8 message overlay for mobile legibility and contrast."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "public/experiences.css"
+        ],
+        "createdAt": "2026-12-22T13:57:38.169Z",
+        "reason": "Sanctioned exception: this is an existing navigation control, not the day-22 gift UI; the thin border communicates its selected state."
       }
     ]
   }

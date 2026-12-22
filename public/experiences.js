@@ -387,7 +387,21 @@
         action.addEventListener('click', () => { if (scene._removeGameMessage) scene._removeGameMessage(); opening.classList.remove('is-opened'); reveal.hidden = true; reveal.classList.remove('is-visible'); interactive.innerHTML = ''; openButton.hidden = false; openButton.disabled = false; });
         const buildExperience = (gift, host) => {
           if ([2, 11, 13, 16, 24].includes(gift.day)) return;
-          const embeddedDay = { 1: 5, 6: 6, 9: 11, 16: 16, 23: 23, 27: 27 }[gift.day];
+          if (gift.day === 23) {
+            interactive.innerHTML = '<div class="days31-flower-gift"><p>Hoy hay florecitas para ti ♡</p><button class="experience-btn" type="button" data-visit-tulips>Visitar florecitas</button></div>';
+            const visitTulips = interactive.querySelector('[data-visit-tulips]');
+            visitTulips.addEventListener('click', () => {
+              modal.close();
+              const tulipsTab = experienceRoot.querySelector('[data-experience-tab="tulips"]');
+              if (tulipsTab) tulipsTab.click();
+              window.setTimeout(() => {
+                const tulipsPanel = experienceRoot.querySelector('[data-experience-panel="tulips"]');
+                if (tulipsPanel) tulipsPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }, 80);
+            });
+            return;
+          }
+          const embeddedDay = { 1: 5, 6: 6, 9: 11, 16: 16, 27: 27 }[gift.day];
           if (embeddedDay) {
             interactive.innerHTML = '<div class="days31-game-frame"><iframe title="' + gift.title + '" src="calendar-games/index.html?day=' + embeddedDay + '&v=twilight-images-2" loading="eager" allow="fullscreen" data-calendar-game-frame></iframe></div>';
             const frame = interactive.querySelector('[data-calendar-game-frame]');
@@ -411,6 +425,14 @@
           }
           if (gift.day === 21) {
             interactive.innerHTML = '<figure class="days31-christmas-photo"><img src="' + packageRoot + 'assets/images/day-21-christmas.png" alt="Dos jóvenes con gorros navideños sosteniendo un regalo gigante"><figcaption>Feliz Navidad ♡</figcaption></figure>';
+            return;
+          }
+          if (gift.day === 22) {
+            const audioSource = packageRoot + (gift.media?.[0] || 'assets/audio/ca050.mp3');
+            interactive.innerHTML = '<div class="days31-raton-vaquero"><img src="' + packageRoot + 'assets/images/day-22-raton-vaquero.gif" alt="Coco y Nacho bailando con gorros navideños"><p>Me quedé sin ideas, así que Coco y Nacho te bailan El ratón vaquero.</p><audio controls autoplay preload="auto" src="' + audioSource + '">Tu navegador no puede reproducir esta canción.</audio><button class="experience-btn" type="button" data-raton-play>Reproducir la canción</button></div>';
+            const audio = interactive.querySelector('audio');
+            interactive.querySelector('[data-raton-play]').addEventListener('click', () => { void audio.play().catch(() => undefined); });
+            void audio.play().catch(() => undefined);
             return;
           }
           if (gift.day === 19) {

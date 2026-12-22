@@ -31,8 +31,8 @@
     "20": "El museo de ti",
     "21": "Mariposas de amor",
     "22": "Nuestro futuro hogar",
-    "23": "Caja misteriosa",
-    "24": "Cupón $100",
+    "23": "Hoy hay florecitas para ti",
+    "24": "Vale por 100 dólares",
     "25": "Regalo especial"
   },
   "days": [
@@ -270,20 +270,20 @@
     {
       "day": 22,
       "date": "2026-12-22",
-      "title": "Nuestro futuro hogar",
-      "type": "house",
-      "description": "Casa ilustrada con habitaciones interactivas.",
-      "icon": "assets/icons/day-22.svg",
+      "title": "Ratón vaquero",
+      "type": "photo",
+      "description": "Me quedé sin ideas, así que Coco y Nacho te bailan El ratón vaquero.",
+      "icon": "assets/images/day-22-raton-vaquero.gif",
       "message": "",
-      "media": [],
-      "collectible": "house"
+      "media": ["assets/audio/ca050.mp3"],
+      "collectible": "photo"
     },
     {
       "day": 23,
       "date": "2026-12-23",
-      "title": "Una sorpresa misteriosa",
+      "title": "Hoy hay florecitas para ti",
       "type": "chest",
-      "description": "Caja con acertijos configurables.",
+      "description": "Hoy hay florecitas para ti ♡",
       "icon": "assets/icons/day-23.svg",
       "message": "",
       "media": [],
@@ -292,24 +292,13 @@
     {
       "day": 24,
       "date": "2026-12-24",
-      "title": "Mi mejor Navidad",
-      "type": "tree",
-      "description": "Montaje de fotos y video personal con carta.",
+      "title": "Vale por 100 dólares",
+      "type": "ticket",
+      "description": "Vale por 100 dólares ♡",
       "icon": "assets/icons/day-24.svg",
       "message": "",
       "media": [],
-      "collectible": "tree"
-    },
-    {
-      "day": 25,
-      "date": "2026-12-25",
-      "title": "El verdadero regalo",
-      "type": "gift",
-      "description": "Caja que revela un regalo real o invitación.",
-      "icon": "assets/icons/day-25.svg",
-      "message": "",
-      "media": [],
-      "collectible": "gift"
+      "collectible": "ticket"
     }
   ]
 }
